@@ -23,7 +23,6 @@
                 <span>ASNet</span>
             </div>
             <div class="customer-portal-header-actions">
-                <button type="button" class="customer-portal-globe" aria-label="Bahasa">◎</button>
                 <span class="customer-portal-greeting">Halo, {{ $mobileGreeting ?: $customer->name }}</span>
                 <a href="{{ route('profile.edit') }}" class="customer-portal-avatar" aria-label="Buka profil">
                     {{ strtoupper(substr($customer->name, 0, 1)) }}

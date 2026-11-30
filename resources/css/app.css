@@ -1646,3 +1646,96 @@ body {
     .billing-recent li { grid-template-columns:minmax(0,1fr) auto; }
     .billing-recent time { grid-column:1 / -1; }
 }
+
+/* ASNet design system: shell and bento dashboard parity over legacy rules */
+.asnet-shell { min-height:100vh; background:#F8FAFC; color:#0F172A; }
+.asnet-shell .app-content.asnet-content { max-width:1600px; margin:0 auto; padding:24px 16px 88px; }
+@media (min-width:640px) { .asnet-shell .app-content.asnet-content { padding:28px 24px 88px; } }
+@media (min-width:768px) { .asnet-shell .app-content.asnet-content { padding:32px 32px 56px; } }
+
+.asnet-shell .asnet-card { border:1px solid #E2E8F0; border-radius:12px; background:#FFFFFF; box-shadow:none; }
+.asnet-shell .app-content .asnet-table { width:100%; border:0; border-collapse:collapse; border-spacing:0; border-radius:0; overflow:visible; }
+.asnet-shell .app-content .asnet-table thead tr { background:#F1F5F9 !important; }
+.asnet-shell .app-content .asnet-table th { border:0 !important; border-bottom:1px solid #E2E8F0 !important; background:#F1F5F9; color:#475569; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+.asnet-shell .app-content .asnet-table td { border:0 !important; border-bottom:1px solid #E2E8F0 !important; color:#0F172A; font-size:12px; vertical-align:middle; }
+.asnet-shell .app-content .asnet-table tbody tr:last-child td { border-bottom:0 !important; }
+.asnet-shell .app-content .asnet-table tbody tr:hover { background:#F8FAFC; }
+
+.asnet-shell .topbar-notification { border:1px solid #E2E8F0; background:#FFFFFF; }
+.asnet-shell .topbar-notification > span[data-notification-badge] { top:2px; right:2px; width:auto; min-width:16px; height:16px; padding:0 4px; border:1px solid #fff; border-radius:999px; color:#fff; background:#DC2626; font-size:9px; font-weight:700; line-height:14px; text-align:center; }
+.asnet-shell .notification-popover { border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,.08); }
+
+.asnet-shell .asnet-filter input[type="search"],
+.asnet-shell .asnet-filter input[type="date"],
+.asnet-shell .asnet-filter select { border-color:#E2E8F0 !important; border-radius:8px !important; background:#FFFFFF !important; box-shadow:none !important; }
+.asnet-shell .asnet-filter label:focus-within,
+.asnet-shell .asnet-filter select:focus { border-color:#026FAF; }
+.asnet-shell .asnet-filter button[type="submit"] { border-radius:8px !important; }
+
+.asnet-shell .asnet-table-footer nav a,
+.asnet-shell .asnet-table-footer nav span[aria-current="page"] { display:grid; place-items:center; min-width:32px; height:32px; padding:0 7px; border:1px solid #E2E8F0; border-radius:8px; color:#475569; background:#FFFFFF; font-size:11px; font-weight:500; text-decoration:none; }
+.asnet-shell .asnet-table-footer nav span[aria-current="page"] { border-color:#026FAF; color:#026FAF; background:#E0F2FE; }
+
+.asnet-guest input[type="email"],
+.asnet-guest input[type="password"] { display:block; width:100%; height:44px; padding:0 12px; border:1px solid #E2E8F0 !important; border-radius:8px !important; color:#0F172A; background:#FFFFFF !important; box-shadow:none !important; font-size:13px; }
+.asnet-guest input[type="email"]:focus,
+.asnet-guest input[type="password"]:focus { border-color:#026FAF !important; outline:none; box-shadow:0 0 0 3px rgba(2,111,175,.16) !important; }
+.asnet-guest input[type="email"]::placeholder,
+.asnet-guest input[type="password"]::placeholder { color:#94A3B8; }
+.asnet-guest input[type="checkbox"] { accent-color:#026FAF; }
+.asnet-guest button[type="submit"] { display:flex; width:100%; min-height:44px; align-items:center; justify-content:center; padding:0 16px; border:1px solid #026FAF !important; border-radius:8px !important; color:#FFFFFF !important; background:#026FAF !important; box-shadow:none !important; font-size:12px; font-weight:600; letter-spacing:0 !important; text-transform:none !important; transition:background-color .15s ease-out; }
+.asnet-guest button[type="submit"]:hover { background:#035C91 !important; }
+.asnet-guest button[type="submit"]:focus { box-shadow:0 0 0 3px rgba(2,111,175,.2) !important; }
+
+.asnet-shell .app-content .asnet-input { display:block; width:100%; min-height:44px; padding:9px 12px; border:1px solid #E2E8F0 !important; border-radius:8px !important; color:#0F172A; background:#FFFFFF !important; box-shadow:none !important; font-size:13px; }
+.asnet-shell .app-content .asnet-input:focus { border-color:#026FAF !important; outline:none; box-shadow:0 0 0 3px rgba(2,111,175,.16) !important; }
+.asnet-shell .app-content .asnet-input::placeholder { color:#94A3B8; }
+.asnet-shell textarea.asnet-input { min-height:76px; resize:vertical; }
+.asnet-shell .app-content .asnet-btn { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:0 16px; border-radius:8px !important; font-size:12px; font-weight:600; letter-spacing:0 !important; text-transform:none !important; text-decoration:none; transition:background-color .15s ease-out, border-color .15s ease-out; }
+.asnet-shell .app-content .asnet-btn-primary { border:1px solid #026FAF; color:#FFFFFF; background:#026FAF; }
+.asnet-shell .app-content .asnet-btn-primary:hover { border-color:#035C91; background:#035C91; }
+.asnet-shell .app-content .asnet-btn-secondary { border:1px solid #E2E8F0; color:#475569; background:#FFFFFF; }
+.asnet-shell .app-content .asnet-btn-secondary:hover { border-color:#CBD5E1; background:#F1F5F9; }
+
+.asnet-shell .app-content button[style*="#2563eb"],
+.asnet-shell .app-content a[style*="#2563eb"] { border:1px solid #026FAF !important; border-radius:8px !important; color:#FFFFFF !important; background:#026FAF !important; }
+.asnet-shell .app-content button[style*="#e5e7eb"],
+.asnet-shell .app-content a[style*="#e5e7eb"] { border:1px solid #E2E8F0 !important; border-radius:8px !important; color:#475569 !important; background:#FFFFFF !important; }
+.asnet-shell .app-content button[style*="#f59e0b"] { border:1px solid #D97706 !important; border-radius:8px !important; color:#FFFFFF !important; background:#D97706 !important; }
+.asnet-shell .app-content button[style*="#16a34a"] { border:1px solid #059669 !important; border-radius:8px !important; color:#FFFFFF !important; background:#059669 !important; }
+.asnet-shell .app-content button[style*="#dc2626"] { border:1px solid #DC2626 !important; border-radius:8px !important; color:#FFFFFF !important; background:#DC2626 !important; }
+
+@media (max-width:767px) {
+    html, body { max-width:100%; overflow-x:hidden; }
+    .asnet-shell .app-content { max-width:100%; overflow-x:hidden; }
+    .asnet-shell .app-content table { display:block; width:100%; max-width:100%; overflow-x:auto; }
+    .asnet-shell .app-content table th,
+    .asnet-shell .app-content table td { white-space:nowrap; }
+
+    .asnet-shell .app-content .ont-stats-grid,
+    .asnet-shell .app-content .topo-stats,
+    .asnet-shell .app-content .ont-list-filters,
+    .asnet-shell .app-content .customer-address-select-grid,
+    .asnet-shell .app-content .map-reference-filters,
+    .asnet-shell .app-content .pppoe-detail-grid,
+    .asnet-shell .app-content .billing-summary-grid,
+    .asnet-shell .app-content .module-stat-grid,
+    .asnet-shell .app-content .customer-detail-top-grid,
+    .asnet-shell .app-content .customer-detail-middle-grid,
+    .asnet-shell .app-content .customer-detail-bottom-grid,
+    .asnet-shell .app-content .customer-dashboard-content,
+    .asnet-shell .app-content .detail-reference-card .pppoe-detail-grid { grid-template-columns:1fr !important; }
+
+    .asnet-shell .app-content .topo-row,
+    .asnet-shell .app-content .ont-manual-map { flex-direction:column !important; align-items:stretch !important; }
+    .asnet-shell .app-content .map-reference-filters > * { min-width:0 !important; width:100% !important; }
+
+    .asnet-shell .app-content button,
+    .asnet-shell .app-content a[href],
+    .asnet-shell .app-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .asnet-shell .app-content select,
+    .asnet-shell .app-content textarea { min-height:44px; }
+    .asnet-shell .app-content button,
+    .asnet-shell .app-content a[href] { min-width:44px; }
+    .asnet-shell .app-content .asnet-table-footer nav a { height:44px; }
+}

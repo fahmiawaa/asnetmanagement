@@ -19,7 +19,7 @@
     <div class="customer-detail-page ont-detail-page">
         <div class="customer-detail-heading">
             <div>
-                <p class="detail-breadcrumb">Beranda <span>›</span> Network <span>›</span> ONT Devices</p>
+                <p class="detail-breadcrumb">Beranda / Network / ONT Devices</p>
                 <h1>{{ $ontDevice->serial_number ?? $ontDevice->genieacs_device_id }}</h1>
             </div>
             <a href="{{ route('ont-devices.index') }}" class="reference-primary-action">Kembali ke Daftar</a>
@@ -202,6 +202,7 @@
 
         <section class="detail-reference-card compact-table-card">
             <div class="detail-card-heading"><h2>Riwayat Status</h2></div>
+            <div class="overflow-x-auto">
             <table class="detail-reference-table">
                 <thead><tr><th>Waktu</th><th>Perubahan</th><th>Last Inform</th><th>RX Power</th><th>Sumber</th></tr></thead>
                 <tbody>
@@ -223,6 +224,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </section>
 
         <section class="detail-reference-card ont-detail-card">

@@ -1,21 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-slate-900 leading-tight">
             {{ __('Edit Pelanggan') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+    <div class="asnet-card p-5 sm:p-6">
+        <form method="POST" action="{{ route('customers.update', $customer) }}">
+            @csrf
+            @method('PUT')
+            <div class="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
 
-                    <form method="POST" action="{{ route('customers.update', $customer) }}">
-                        @csrf
-                        @method('PUT')
-
-                        <div class="mb-4">
-                            <label for="customer_code" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="customer_code" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nomor Pelanggan
                             </label>
 
@@ -24,17 +21,17 @@
                                 name="customer_code"
                                 id="customer_code"
                                 value="{{ old('customer_code', $customer->customer_code) }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('customer_code')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="name" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="name" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nama Pelanggan
                             </label>
 
@@ -43,24 +40,24 @@
                                 name="name"
                                 id="name"
                                 value="{{ old('name', $customer->name) }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('name')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="internet_package_id" class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2">
+                            <label for="internet_package_id" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Paket Internet
                             </label>
 
                             <select
                                 name="internet_package_id"
                                 id="internet_package_id"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
                                 <option value="">Pilih Paket Internet</option>
@@ -79,14 +76,14 @@
                             </select>
 
                             @error('internet_package_id')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="md:col-span-2">
                             <label
                                 for="pppoe_account_id"
-                                class="block font-medium text-sm text-gray-700"
+                                class="mb-1.5 block text-xs font-semibold text-slate-700"
                             >
                                 Akun PPPoE
                             </label>
@@ -94,7 +91,7 @@
                             <select
                                 name="pppoe_account_id"
                                 id="pppoe_account_id"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                             >
                                 <option value="">
                                     Belum dipetakan
@@ -119,19 +116,19 @@
                                 @endforeach
                             </select>
 
-                            <p class="text-sm text-gray-500 mt-1">
+                            <p class="mt-1 text-[11px] text-slate-400">
                                 Pilih akun PPPoE yang sesuai dengan pelanggan ini.
                             </p>
 
                             @error('pppoe_account_id')
-                                <p class="text-red-600 text-sm mt-1">
+                                <p class="mt-1 text-[11px] text-red-600">
                                     {{ $message }}
                                 </p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="whatsapp_number" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="whatsapp_number" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nomor WhatsApp
                             </label>
 
@@ -140,17 +137,17 @@
                                 name="whatsapp_number"
                                 id="whatsapp_number"
                                 value="{{ old('whatsapp_number', $customer->whatsapp_number) }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('whatsapp_number')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="address" class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2">
+                            <label for="address" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Alamat
                             </label>
 
@@ -158,24 +155,24 @@
                                 name="address"
                                 id="address"
                                 rows="3"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >{{ old('address', $customer->address) }}</textarea>
 
                             @error('address')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="md:col-span-2">
                             <div class="flex items-center justify-between gap-3">
-                                <label class="block font-medium text-sm text-gray-700">
+                                <label class="mb-1.5 block text-xs font-semibold text-slate-700">
                                     Lokasi Pelanggan
                                 </label>
                                 <button
                                     type="button"
                                     id="use-current-location"
-                                    class="text-sm text-blue-600"
+                                    class="text-[11px] font-medium text-[#026FAF] hover:underline"
                                 >
                                     Gunakan lokasi perangkat
                                 </button>
@@ -193,7 +190,7 @@
                                         min="-90"
                                         max="90"
                                         placeholder="-6.2000000"
-                                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                        class="asnet-input mt-1.5"
                                     >
                                 </div>
                                 <div>
@@ -207,19 +204,19 @@
                                         min="-180"
                                         max="180"
                                         placeholder="106.8166667"
-                                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                        class="asnet-input mt-1.5"
                                     >
                                 </div>
                             </div>
 
-                            <p class="text-sm text-gray-500 mt-1">
+                            <p class="mt-1 text-[11px] text-slate-400">
                                 Hapus kedua nilai untuk menghilangkan titik pelanggan dari peta.
                             </p>
                             @error('latitude')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                             @error('longitude')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
 
                             <div class="customer-location-picker">
@@ -230,8 +227,8 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="installation_date" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="installation_date" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Tanggal Pemasangan
                             </label>
 
@@ -240,16 +237,16 @@
                                 name="installation_date"
                                 id="installation_date"
                                 value="{{ old('installation_date', optional($customer->installation_date)->format('Y-m-d')) }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                             >
 
                             @error('installation_date')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="due_day" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="due_day" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Tanggal Jatuh Tempo
                             </label>
 
@@ -260,17 +257,17 @@
                                 value="{{ old('due_day', $customer->due_day) }}"
                                 min="1"
                                 max="31"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('due_day')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="notes" class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2">
+                            <label for="notes" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Catatan
                             </label>
 
@@ -278,34 +275,20 @@
                                 name="notes"
                                 id="notes"
                                 rows="3"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                             >{{ old('notes', $customer->notes) }}</textarea>
 
                             @error('notes')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div>
-                            <button
-                                type="submit"
-                                style="background-color: #2563eb; color: white; padding: 10px 16px; border-radius: 6px; border: none; cursor: pointer;"
-                            >
-                                Simpan Perubahan
-                            </button>
-
-                            <a
-                                href="{{ route('customers.index') }}"
-                                style="background-color: #e5e7eb; color: #1f2937; padding: 10px 16px; border-radius: 6px; display: inline-block; text-decoration: none; margin-left: 8px;"
-                            >
-                                Batal
-                            </a>
-                        </div>
-                    </form>
-
-                </div>
+                            <div class="md:col-span-2 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
+                                <button type="submit" class="asnet-btn asnet-btn-primary">Simpan Perubahan</button>
+                                <a href="{{ route('customers.index') }}" class="asnet-btn asnet-btn-secondary">Batal</a>
+                            </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">

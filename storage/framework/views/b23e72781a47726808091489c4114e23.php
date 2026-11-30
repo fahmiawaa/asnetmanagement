@@ -12,36 +12,40 @@
         <?php
             $unreadNotificationCount = Auth::user()->unreadNotifications()->count();
         ?>
-        <div class="app-shell <?php echo e(Auth::user()->role === 'pelanggan' ? 'customer-shell' : ''); ?>" x-data="{ sidebarOpen: false }">
+        <div class="asnet-shell min-h-screen bg-slate-50 text-slate-900" x-data="{ sidebarOpen: false }">
             <?php echo $__env->make('layouts.navigation', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-            <div class="app-main">
-                <header class="app-topbar">
-                    <div class="topbar-left">
-                        <button type="button" class="mobile-menu-button" @click="sidebarOpen = true" aria-label="Buka navigasi">
-                            <img src="<?php echo e(asset('images/icons/menu.svg')); ?>" alt="">
+            <div class="min-w-0 md:pl-60">
+                <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/80 px-4 backdrop-blur-md sm:px-6">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-slate-200 bg-white text-slate-700 transition-colors duration-150 hover:bg-slate-100 md:hidden" @click="sidebarOpen = true" aria-label="Buka navigasi">
+                            <img src="<?php echo e(asset('images/icons/menu.svg')); ?>" class="h-5 w-5" alt="">
                         </button>
-                        <div class="topbar-heading">
+                        <div class="asnet-topbar-heading min-w-0 truncate text-slate-900 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight">
                             <?php if(isset($header)): ?>
                                 <?php echo e($header); ?>
 
                             <?php else: ?>
-                                <span class="topbar-spacer" aria-hidden="true"></span>
+                                <h1 class="truncate text-xl font-semibold tracking-tight text-slate-900"><?php echo e(\Illuminate\Support\Str::headline(\Illuminate\Support\Str::afterLast(request()->route()?->getName() ?? 'dashboard', '.'))); ?></h1>
                             <?php endif; ?>
                         </div>
                     </div>
 
                     <?php if(Auth::user()->role !== 'pelanggan'): ?>
-                        <form class="topbar-search" method="GET" action="<?php echo e(route('customers.index')); ?>">
-                            <img src="<?php echo e(asset('images/icons/search.svg')); ?>" width="16" height="16" alt="">
-                            <input type="search" name="q" placeholder="Cari pelanggan..." aria-label="Cari pelanggan">
+                        <form class="hidden min-w-0 items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 transition-colors duration-150 focus-within:border-[#026FAF] md:flex lg:w-72" method="GET" action="<?php echo e(route('customers.index')); ?>">
+                            <img src="<?php echo e(asset('images/icons/search.svg')); ?>" class="h-4 w-4 shrink-0 opacity-60" alt="">
+                            <input type="search" name="q" placeholder="Cari pelanggan..." aria-label="Cari pelanggan" class="h-10 min-w-0 flex-1 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400">
                         </form>
                     <?php endif; ?>
 
-                    <div class="topbar-right">
-                        <div class="topbar-notification-wrap" data-notification-center>
-                            <button type="button" class="topbar-notification" data-notification-toggle aria-label="Buka notifikasi" aria-expanded="false">
-                                <img src="<?php echo e(asset('images/icons/notification.svg')); ?>" alt="">
+                    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+                        <?php if(in_array(Auth::user()->role, ['owner', 'admin'], true)): ?>
+                            <a href="<?php echo e(route('invoices.create')); ?>" class="hidden min-h-11 items-center rounded-md bg-[#026FAF] px-3 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91] lg:inline-flex">Buat invoice</a>
+                        <?php endif; ?>
+
+                        <div class="topbar-notification-wrap relative" data-notification-center>
+                            <button type="button" class="topbar-notification grid h-11 w-11 place-items-center rounded-md border border-slate-200 bg-white text-slate-600 transition-colors duration-150 hover:bg-slate-100" data-notification-toggle aria-label="Buka notifikasi" aria-expanded="false">
+                                <img src="<?php echo e(asset('images/icons/notification.svg')); ?>" class="h-5 w-5" alt="">
                                 <span data-notification-badge <?php if($unreadNotificationCount === 0): ?> hidden <?php endif; ?>><?php echo e($unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount); ?></span>
                             </button>
                             <section class="notification-popover" data-notification-popover hidden aria-label="Notifikasi">
@@ -61,18 +65,19 @@
                                 </button>
                             </section>
                         </div>
-                        <a href="<?php echo e(route('profile.edit')); ?>" class="topbar-user" aria-label="Buka profil dan pengaturan akun">
-                            <span class="avatar"><?php echo e(strtoupper(substr(Auth::user()->name ?? 'A', 0, 1))); ?></span>
-                            <span class="topbar-user-copy">
-                                <strong><?php echo e(Auth::user()->name ?? 'Admin'); ?></strong>
-                                <small><?php echo e(Auth::user()->role === 'pelanggan' ? 'Pelanggan' : ucfirst(Auth::user()->role ?? 'Administrator')); ?></small>
+
+                        <a href="<?php echo e(route('profile.edit')); ?>" class="flex min-h-11 items-center gap-2 rounded-md px-1.5 transition-colors duration-150 hover:bg-slate-100 sm:px-2" aria-label="Buka profil dan pengaturan akun">
+                            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700"><?php echo e(strtoupper(substr(Auth::user()->name ?? 'A', 0, 1))); ?></span>
+                            <span class="hidden min-w-0 text-left leading-tight lg:block">
+                                <strong class="block truncate text-xs font-semibold text-slate-900"><?php echo e(Auth::user()->name ?? 'Admin'); ?></strong>
+                                <small class="mt-0.5 block truncate text-[10px] text-slate-400"><?php echo e(Auth::user()->role === 'pelanggan' ? 'Pelanggan' : ucfirst(Auth::user()->role ?? 'Administrator')); ?></small>
                             </span>
-                            <img class="topbar-chevron" src="<?php echo e(asset('images/icons/chevron-down.svg')); ?>" alt="">
+                            <img class="hidden h-4 w-4 opacity-60 lg:block" src="<?php echo e(asset('images/icons/chevron-down.svg')); ?>" alt="">
                         </a>
                     </div>
                 </header>
 
-                <main class="app-content">
+                <main class="app-content asnet-content mx-auto w-full">
                     <?php if(session('success')): ?>
                         <div class="flash flash-success" role="status">
                             <span class="flash-icon"><img src="<?php echo e(asset('images/icons/check.svg')); ?>" alt=""></span>
@@ -93,50 +98,50 @@
             </div>
 
             <?php if(Auth::user()->role === 'pelanggan'): ?>
-                <nav class="customer-portal-bottom-nav customer-global-bottom-nav" aria-label="Navigasi portal pelanggan">
-                    <a href="<?php echo e(route('dashboard')); ?>" class="<?php echo e(request()->routeIs('dashboard') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/dashboard.svg')); ?>" alt=""><span>Dashboard</span>
+                <nav class="asnet-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" aria-label="Navigasi portal pelanggan">
+                    <a href="<?php echo e(route('dashboard')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('dashboard') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/dashboard.svg')); ?>" class="h-5 w-5" alt=""><span>Dashboard</span>
                     </a>
-                    <a href="<?php echo e(route('customer.invoices.index')); ?>" class="<?php echo e(request()->routeIs('customer.invoices.*') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/invoice.svg')); ?>" alt=""><span>Tagihan</span>
+                    <a href="<?php echo e(route('customer.invoices.index')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('customer.invoices.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/invoice.svg')); ?>" class="h-5 w-5" alt=""><span>Tagihan</span>
                     </a>
-                    <a href="<?php echo e(route('customer.payments.index')); ?>" class="<?php echo e(request()->routeIs('customer.payments.*') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/payment.svg')); ?>" alt=""><span>Pembayaran</span>
+                    <a href="<?php echo e(route('customer.payments.index')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('customer.payments.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/payment.svg')); ?>" class="h-5 w-5" alt=""><span>Pembayaran</span>
                     </a>
-                    <a href="<?php echo e(route('profile.edit')); ?>" class="<?php echo e(request()->routeIs('profile.*') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/customers.svg')); ?>" alt=""><span>Profil</span>
+                    <a href="<?php echo e(route('profile.edit')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('profile.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/customers.svg')); ?>" class="h-5 w-5" alt=""><span>Profil</span>
                     </a>
                     <form method="POST" action="<?php echo e(route('logout')); ?>">
                         <?php echo csrf_field(); ?>
-                        <button type="submit" aria-label="Keluar">
-                            <img src="<?php echo e(asset('images/icons/logout.svg?v=2')); ?>" alt=""><span>Keluar</span>
+                        <button type="submit" class="flex min-h-14 w-full flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 hover:text-red-600" aria-label="Keluar">
+                            <img src="<?php echo e(asset('images/icons/logout.svg?v=2')); ?>" class="h-5 w-5" alt=""><span>Keluar</span>
                         </button>
                     </form>
                 </nav>
             <?php else: ?>
-                <nav class="admin-bottom-nav" aria-label="Navigasi utama">
-                    <a href="<?php echo e(route('dashboard')); ?>" class="<?php echo e(request()->routeIs('dashboard') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/dashboard.svg')); ?>" alt=""><span>Ringkasan</span>
+                <nav class="asnet-bottom-nav fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" aria-label="Navigasi utama">
+                    <a href="<?php echo e(route('dashboard')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('dashboard') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/dashboard.svg')); ?>" class="h-5 w-5" alt=""><span>Ringkasan</span>
                     </a>
-                    <a href="<?php echo e(route('customers.index')); ?>" class="<?php echo e(request()->routeIs('customers.*') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/customers.svg')); ?>" alt=""><span>Pelanggan</span>
+                    <a href="<?php echo e(route('customers.index')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('customers.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/customers.svg')); ?>" class="h-5 w-5" alt=""><span>Pelanggan</span>
                     </a>
                     <?php if(in_array(Auth::user()->role, ['owner', 'admin'], true)): ?>
-                        <a href="<?php echo e(route('invoices.index')); ?>" class="<?php echo e(request()->routeIs('invoices.*') ? 'is-active' : ''); ?>">
-                            <img src="<?php echo e(asset('images/icons/invoice.svg')); ?>" alt=""><span>Tagihan</span>
+                        <a href="<?php echo e(route('invoices.index')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('invoices.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                            <img src="<?php echo e(asset('images/icons/invoice.svg')); ?>" class="h-5 w-5" alt=""><span>Tagihan</span>
                         </a>
                     <?php else: ?>
-                        <a href="<?php echo e(route('optical-alerts.index')); ?>" class="<?php echo e(request()->routeIs('optical-alerts.*') ? 'is-active' : ''); ?>">
-                            <img src="<?php echo e(asset('images/icons/alert.svg')); ?>" alt=""><span>Gangguan</span>
+                        <a href="<?php echo e(route('optical-alerts.index')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('optical-alerts.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                            <img src="<?php echo e(asset('images/icons/alert.svg')); ?>" class="h-5 w-5" alt=""><span>Gangguan</span>
                         </a>
                     <?php endif; ?>
-                    <a href="<?php echo e(route('profile.edit')); ?>" class="<?php echo e(request()->routeIs('profile.*') ? 'is-active' : ''); ?>">
-                        <img src="<?php echo e(asset('images/icons/settings.svg')); ?>" alt=""><span>Pengaturan</span>
+                    <a href="<?php echo e(route('profile.edit')); ?>" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium text-slate-500 transition-colors duration-150 <?php echo e(request()->routeIs('profile.*') ? 'text-[#026FAF]' : 'hover:text-slate-900'); ?>">
+                        <img src="<?php echo e(asset('images/icons/settings.svg')); ?>" class="h-5 w-5" alt=""><span>Pengaturan</span>
                     </a>
                 </nav>
             <?php endif; ?>
 
-            <div class="sidebar-backdrop" x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" style="display: none;"></div>
+            <div class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm md:hidden" x-show="sidebarOpen" x-transition.opacity.duration.150ms @click="sidebarOpen = false" style="display: none;"></div>
         </div>
         <script>
             (() => {

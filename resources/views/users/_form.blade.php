@@ -24,7 +24,7 @@
             <option value="">Tidak terhubung</option>
             @foreach ($customers as $customer)
                 <option value="{{ $customer->id }}" @selected(old('customer_id', $user->customer_id ?? '') == $customer->id)>
-                    {{ $customer->customer_code }} — {{ $customer->name }}
+                    {{ $customer->customer_code }} ({{ $customer->name }})
                 </option>
             @endforeach
         </select>

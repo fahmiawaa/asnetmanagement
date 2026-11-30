@@ -35,7 +35,7 @@
                 <label>Status Verifikasi<select disabled><option>{{ $payment->status === 'pending' ? 'Menunggu' : ucfirst($payment->status) }}</option></select></label>
                 <label>Catatan<textarea readonly placeholder="Tidak ada catatan">{{ $payment->notes }}</textarea></label>
                 @if ($payment->status === 'pending')
-                    <div class="payment-action-row"><form action="{{ route('payments.verify', $payment) }}" method="POST">@csrf<button type="submit" class="verify-payment-button">✓ Verifikasi Pembayaran</button></form><form action="{{ route('payments.reject', $payment) }}" method="POST">@csrf<button type="submit" class="reject-payment-button">× Tolak Pembayaran</button></form></div>
+                    <div class="payment-action-row"><form action="{{ route('payments.verify', $payment) }}" method="POST">@csrf<button type="submit" class="verify-payment-button">Verifikasi Pembayaran</button></form><form action="{{ route('payments.reject', $payment) }}" method="POST">@csrf<button type="submit" class="reject-payment-button">Tolak Pembayaran</button></form></div>
                 @endif
             </section>
         </div>

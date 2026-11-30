@@ -30,7 +30,7 @@
                                 <option value="">Pilih invoice</option>
                                 @foreach ($invoices as $invoice)
                                     <option value="{{ $invoice->id }}" @selected(old('invoice_id', $invoiceId) == $invoice->id)>
-                                        {{ $invoice->invoice_number }} — Rp {{ number_format((float) $invoice->total_amount, 0, ',', '.') }} — jatuh tempo {{ optional($invoice->due_date)->format('d-m-Y') }}
+                                        {{ $invoice->invoice_number }}, Rp {{ number_format((float) $invoice->total_amount, 0, ',', '.') }}, jatuh tempo {{ optional($invoice->due_date)->format('d-m-Y') }}
                                     </option>
                                 @endforeach
                             </select>

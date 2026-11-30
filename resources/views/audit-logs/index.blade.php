@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="module-page audit-log-page">
-        <div class="module-page-heading"><h1>Audit Log</h1><span class="production-safe-badge">✓ Operasi Produksi - Aman</span></div>
+        <div class="module-page-heading"><h1>Audit Log</h1></div>
         <div class="module-table-card audit-table-card">
             <form method="GET" action="{{ route('audit-logs.index') }}" class="audit-filter-row">
                 <label><span>Pencarian</span><div class="module-search-field"><img src="{{ asset('images/icons/search.svg') }}" alt=""><input type="search" name="q" value="{{ $search }}" placeholder="Pencarian"></div></label>

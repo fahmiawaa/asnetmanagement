@@ -102,7 +102,7 @@
                             <div><dt>Status ACS</dt><dd data-field="ont-status"></dd></div>
                             <div><dt>Last Inform</dt><dd data-field="ont-inform"></dd></div>
                         </dl>
-                        <a id="node-ont-link" href="#" class="table-view-button">Buka detail ONT</a>
+                        <a id="node-ont-link" href="{{ route('ont-devices.index') }}" class="table-view-button">Buka detail ONT</a>
                     </div>
 
                     <h3 class="ont-subheading">Port</h3>
@@ -191,7 +191,7 @@
                             <h3 class="ont-subheading">Ubah Kabel</h3>
                             <label>Jenis Kabel
                                 <select name="cable_type" id="link-type-select">
-                                    <option value="">— belum ditentukan —</option>
+                                    <option value="">(belum ditentukan)</option>
                                     @foreach ($cableTypes as $cableKey => $cableLabel)
                                         <option value="{{ $cableKey }}">{{ $cableLabel }}</option>
                                     @endforeach
@@ -279,7 +279,7 @@
                             <h3 class="ont-subheading">1. Pilih Jenis Kabel</h3>
                             <label>Jenis Kabel
                                 <select name="cable_type" id="cable-type" required>
-                                    <option value="">— pilih jenis kabel —</option>
+                                    <option value="">(pilih jenis kabel)</option>
                                     @foreach ($cableTypes as $cableKey => $cableLabel)
                                         <option value="{{ $cableKey }}">{{ $cableLabel }}</option>
                                     @endforeach
@@ -289,8 +289,8 @@
                             <h3 class="ont-subheading">2. Tentukan Titik Kabel</h3>
                             <p class="ont-muted">Klik pada peta untuk menambahkan titik jalur kabel, atau klik node untuk menyambungkan ke node tersebut.</p>
                             <div class="topo-row">
-                                <label>Node asal<select name="from_node_id" id="cable-from-node"><option value="">— Bebas —</option></select></label>
-                                <label>Node tujuan<select name="to_node_id" id="cable-to-node"><option value="">— Bebas —</option></select></label>
+                                <label>Node asal<select name="from_node_id" id="cable-from-node"><option value="">(Bebas)</option></select></label>
+                                <label>Node tujuan<select name="to_node_id" id="cable-to-node"><option value="">(Bebas)</option></select></label>
                             </div>
                             <div class="topo-row">
                                 <label>Port asal<select name="from_port_id" id="cable-from-port"></select></label>
@@ -547,7 +547,7 @@
                 select.innerHTML = '';
                 const empty = document.createElement('option');
                 empty.value = '';
-                empty.textContent = allowed.length ? '— tanpa parent —' : '— (tipe ini adalah akar) —';
+                empty.textContent = allowed.length ? '(tanpa parent)' : '(tipe ini adalah akar)';
                 select.append(empty);
                 graph.nodes.forEach(function (candidate) {
                     if (candidate.id === excludeId || allowed.indexOf(candidate.type) === -1) { return; }
@@ -564,7 +564,7 @@
                 select.innerHTML = '';
                 const none = document.createElement('option');
                 none.value = '';
-                none.textContent = '— tidak ditentukan —';
+                none.textContent = '(tidak ditentukan)';
                 select.append(none);
                 (node ? node.ports : []).forEach(function (port) {
                     const option = document.createElement('option');
@@ -579,7 +579,7 @@
                 select.innerHTML = '';
                 const none = document.createElement('option');
                 none.value = '';
-                none.textContent = '— Bebas —';
+                none.textContent = '(Bebas)';
                 select.append(none);
                 graph.nodes.forEach(function (node) {
                     if (node.id === excludeId) { return; }
@@ -784,8 +784,8 @@
                 showPanel('cable');
                 fillCableNodeSelect($('cable-from-node'), null);
                 fillCableNodeSelect($('cable-to-node'), null);
-                $('cable-from-port').innerHTML = '<option value="">— tidak ditentukan —</option>';
-                $('cable-to-port').innerHTML = '<option value="">— tidak ditentukan —</option>';
+                $('cable-from-port').innerHTML = '<option value="">(tidak ditentukan)</option>';
+                $('cable-to-port').innerHTML = '<option value="">(tidak ditentukan)</option>';
                 $('cable-type').value = '';
                 $('cable-status').value = 'unknown';
                 $('cable-path').value = '';

@@ -5,7 +5,7 @@
             <div class="active-sessions-toolbar">
                 <form method="GET" action="{{ route('pppoe-accounts.sessions') }}" class="session-device-form">
                     <select name="device_id"><option value="">MikroTik Router: [Semua Perangkat]</option>@foreach ($devices as $device)<option value="{{ $device->id }}" @selected((string) $deviceId === (string) $device->id)>{{ $device->name }}</option>@endforeach</select>
-                    <button type="submit">⟳ Segarkan</button>
+                    <button type="submit">Segarkan</button>
                 </form>
                 <strong>{{ $sessions->count() }} Sesi Aktif</strong>
             </div>

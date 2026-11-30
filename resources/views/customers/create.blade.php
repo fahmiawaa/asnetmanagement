@@ -1,20 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-slate-900 leading-tight">
             {{ __('Tambah Pelanggan') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+    <div class="asnet-card p-5 sm:p-6">
+        <form method="POST" action="{{ route('customers.store') }}">
+            @csrf
+            <div class="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
 
-                    <form method="POST" action="{{ route('customers.store') }}">
-                        @csrf
-
-                        <div class="mb-4">
-                            <label for="customer_code" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="customer_code" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nomor Pelanggan
                             </label>
 
@@ -24,17 +21,17 @@
                                 id="customer_code"
                                 value="{{ old('customer_code') }}"
                                 placeholder="Contoh: AS001"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('customer_code')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="name" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="name" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nama Pelanggan
                             </label>
 
@@ -43,16 +40,16 @@
                                 name="name"
                                 id="name"
                                 value="{{ old('name') }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
 
                             @error('name')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="md:col-span-2">
                             @php
                                 $selectedMikrotikDeviceId = (string) old(
                                     'mikrotik_device_id',
@@ -60,14 +57,14 @@
                                 );
                             @endphp
 
-                            <label for="mikrotik_device_id" class="block font-medium text-sm text-gray-700">
+                            <label for="mikrotik_device_id" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Perangkat MikroTik
                             </label>
 
                             <select
                                 name="mikrotik_device_id"
                                 id="mikrotik_device_id"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
                                 @if ($mikrotikDevices->count() !== 1)
@@ -85,7 +82,7 @@
                             </select>
 
                             @if ($mikrotikDevices->count() === 1)
-                                <p class="text-sm text-green-700 mt-1">
+                                <p class="mt-1 text-[11px] text-emerald-600">
                                     MikroTik dipilih otomatis karena hanya ada satu perangkat aktif.
                                 </p>
                             @elseif ($mikrotikDevices->isEmpty())
@@ -93,25 +90,25 @@
                                     Belum ada perangkat MikroTik aktif. Tambahkan atau aktifkan perangkat terlebih dahulu.
                                 </p>
                             @else
-                                <p class="text-sm text-gray-500 mt-1">
+                                <p class="mt-1 text-[11px] text-slate-400">
                                     Paket internet akan disesuaikan dengan MikroTik yang dipilih.
                                 </p>
                             @endif
 
                             @error('mikrotik_device_id')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
-                            <label for="internet_package_id" class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2">
+                            <label for="internet_package_id" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Paket Internet
                             </label>
 
                             <select
                                 name="internet_package_id"
                                 id="internet_package_id"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
                                 <option value="">
@@ -134,12 +131,12 @@
                             </select>
 
                             @error('internet_package_id')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
 
                             <p
                                 id="internet-package-empty-message"
-                                class="text-sm text-amber-700 mt-1"
+                                class="mt-1 text-[11px] text-amber-700"
                                 hidden
                             >
                                 MikroTik ini belum memiliki paket aktif yang tersinkron.
@@ -148,7 +145,7 @@
 
                         <div
                             x-data="{ createPppoe: {{ old('create_pppoe_account') ? 'true' : 'false' }} }"
-                            class="customer-pppoe-box mb-5"
+                            class="customer-pppoe-box md:col-span-2"
                         >
                             <label class="flex items-start gap-3 cursor-pointer">
                                 <input
@@ -156,11 +153,11 @@
                                     name="create_pppoe_account"
                                     value="1"
                                     x-model="createPppoe"
-                                    class="mt-1 rounded border-gray-300"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#026FAF] focus:ring-[#026FAF]"
                                 >
                                 <span>
-                                    <strong class="block text-sm text-gray-800">Buat akun PPPoE untuk pelanggan ini</strong>
-                                    <small class="block mt-1 text-gray-500">
+                                    <strong class="block text-xs font-semibold text-slate-900">Buat akun PPPoE untuk pelanggan ini</strong>
+                                    <small class="mt-1 block text-[11px] text-slate-400">
                                         Akun dapat disimpan ke web dan, jika diaktifkan, langsung dibuat pada MikroTik.
                                     </small>
                                 </span>
@@ -169,7 +166,7 @@
                             <div x-cloak x-show="createPppoe" x-transition class="customer-pppoe-fields mt-4">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label for="pppoe_service" class="block font-medium text-sm text-gray-700">
+                                        <label for="pppoe_service" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                             Service
                                         </label>
                                         <input
@@ -177,12 +174,12 @@
                                             name="pppoe_service"
                                             id="pppoe_service"
                                             value="{{ old('pppoe_service', 'pppoe') }}"
-                                            class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                            class="asnet-input mt-1.5"
                                         >
                                     </div>
 
                                     <div>
-                                        <label for="pppoe_username" class="block font-medium text-sm text-gray-700">
+                                        <label for="pppoe_username" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                             Username PPPoE
                                         </label>
                                         <input
@@ -191,16 +188,16 @@
                                             id="pppoe_username"
                                             value="{{ old('pppoe_username') }}"
                                             autocomplete="username"
-                                            class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                            class="asnet-input mt-1.5"
                                             :required="createPppoe"
                                         >
                                         @error('pppoe_username')
-                                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                            <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                                         @enderror
                                     </div>
 
                                     <div>
-                                        <label for="pppoe_password" class="block font-medium text-sm text-gray-700">
+                                        <label for="pppoe_password" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                             Password PPPoE
                                         </label>
                                         <input
@@ -208,17 +205,17 @@
                                             name="pppoe_password"
                                             id="pppoe_password"
                                             autocomplete="new-password"
-                                            class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                            class="asnet-input mt-1.5"
                                             :required="createPppoe"
                                         >
-                                        <p class="text-xs text-gray-500 mt-1">Disimpan terenkripsi di database.</p>
+                                        <p class="mt-1 text-[11px] text-slate-400">Disimpan terenkripsi di database.</p>
                                         @error('pppoe_password')
-                                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                            <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                                         @enderror
                                     </div>
 
                                     <div>
-                                        <label for="pppoe_profile" class="block font-medium text-sm text-gray-700">
+                                        <label for="pppoe_profile" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                             Profile MikroTik
                                         </label>
                                         <input
@@ -227,7 +224,7 @@
                                             id="pppoe_profile"
                                             value="{{ old('pppoe_profile') }}"
                                             placeholder="Contoh: 10M"
-                                            class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                            class="asnet-input mt-1.5"
                                         >
                                     </div>
                                 </div>
@@ -238,11 +235,11 @@
                                         name="provision_pppoe"
                                         value="1"
                                         @checked(old('provision_pppoe', true))
-                                        class="mt-1 rounded border-gray-300"
+                                        class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#026FAF] focus:ring-[#026FAF]"
                                     >
                                     <span>
-                                        <strong class="block text-sm text-gray-800">Kirim langsung ke MikroTik</strong>
-                                        <small class="block mt-1 text-gray-500">
+                                        <strong class="block text-xs font-semibold text-slate-900">Kirim langsung ke MikroTik</strong>
+                                        <small class="mt-1 block text-[11px] text-slate-400">
                                             Membuat secret PPPoE secara otomatis. Aktifkan MIKROTIK_ALLOW_REAL_ACTIONS=true setelah koneksi MikroTik diuji.
                                         </small>
                                     </span>
@@ -250,8 +247,8 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="whatsapp_number" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="whatsapp_number" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Nomor WhatsApp
                             </label>
 
@@ -261,13 +258,13 @@
                                 id="whatsapp_number"
                                 value="{{ old('whatsapp_number') }}"
                                 placeholder="Contoh: 08123456789"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
                         </div>
 
-                        <div class="mb-4 customer-address-form">
-                            <label class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2 customer-address-form">
+                            <label class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Alamat Wilayah
                             </label>
                             <div class="customer-address-select-grid mt-1" data-region-picker>
@@ -293,24 +290,24 @@
                                 name="address"
                                 id="address"
                                 rows="3"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >{{ old('address') }}</textarea>
-                            <p class="text-xs text-gray-500 mt-1">Isi nama jalan, RT/RW, nomor rumah, dusun, atau patokan. Wilayah pilihan akan disimpan bersama detail ini.</p>
+                            <p class="mt-1 text-[11px] text-slate-400">Isi nama jalan, RT/RW, nomor rumah, dusun, atau patokan. Wilayah pilihan akan disimpan bersama detail ini.</p>
                             @error('address')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <div class="mb-4">
+                        <div class="md:col-span-2">
                             <div class="flex items-center justify-between gap-3">
-                                <label class="block font-medium text-sm text-gray-700">
+                                <label class="mb-1.5 block text-xs font-semibold text-slate-700">
                                     Lokasi Pelanggan
                                 </label>
                                 <button
                                     type="button"
                                     id="use-current-location"
-                                    class="text-sm text-blue-600"
+                                    class="text-[11px] font-medium text-[#026FAF] hover:underline"
                                 >
                                     Gunakan lokasi perangkat
                                 </button>
@@ -318,7 +315,7 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
                                 <div>
-                                    <label for="latitude" class="block text-xs text-gray-500">Latitude</label>
+                                    <label for="latitude" class="mb-1.5 block text-[11px] font-medium text-slate-500">Latitude</label>
                                     <input
                                         type="number"
                                         name="latitude"
@@ -328,11 +325,11 @@
                                         min="-90"
                                         max="90"
                                         placeholder="-6.2000000"
-                                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                        class="asnet-input mt-1.5"
                                     >
                                 </div>
                                 <div>
-                                    <label for="longitude" class="block text-xs text-gray-500">Longitude</label>
+                                    <label for="longitude" class="mb-1.5 block text-[11px] font-medium text-slate-500">Longitude</label>
                                     <input
                                         type="number"
                                         name="longitude"
@@ -342,19 +339,19 @@
                                         min="-180"
                                         max="180"
                                         placeholder="106.8166667"
-                                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                        class="asnet-input mt-1.5"
                                     >
                                 </div>
                             </div>
 
-                            <p class="text-sm text-gray-500 mt-1">
+                            <p class="mt-1 text-[11px] text-slate-400">
                                 Isi kedua koordinat agar pelanggan muncul di menu Map Pelanggan.
                             </p>
                             @error('latitude')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
                             @error('longitude')
-                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                                <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
 
                             <div class="customer-location-picker">
@@ -365,8 +362,8 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="installation_date" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="installation_date" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Tanggal Pemasangan
                             </label>
 
@@ -375,12 +372,12 @@
                                 name="installation_date"
                                 id="installation_date"
                                 value="{{ old('installation_date') }}"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                             >
                         </div>
 
-                        <div class="mb-4">
-                            <label for="due_day" class="block font-medium text-sm text-gray-700">
+                        <div class="">
+                            <label for="due_day" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Tanggal Jatuh Tempo
                             </label>
 
@@ -391,13 +388,13 @@
                                 value="{{ old('due_day', 10) }}"
                                 min="1"
                                 max="31"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                                 required
                             >
                         </div>
 
-                        <div class="mb-4">
-                            <label for="notes" class="block font-medium text-sm text-gray-700">
+                        <div class="md:col-span-2">
+                            <label for="notes" class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Catatan
                             </label>
 
@@ -405,30 +402,16 @@
                                 name="notes"
                                 id="notes"
                                 rows="3"
-                                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+                                class="asnet-input mt-1.5"
                             >{{ old('notes') }}</textarea>
                         </div>
 
-                        <div class="flex items-center gap-3">
-                            <button
-                                type="submit"
-                                style="background-color: #2563eb; color: white; padding: 10px 16px; border-radius: 6px; border: none; cursor: pointer; display: inline-block;"
-                            >
-                                Simpan Pelanggan
-                            </button>
-
-                            <a
-                                href="{{ route('customers.index') }}"
-                                style="background-color: #e5e7eb; color: #1f2937; padding: 10px 16px; border-radius: 6px; display: inline-block; text-decoration: none; margin-left: 8px;"
-                            >
-                                Batal
-                            </a>
-                        </div>
-                    </form>
-
-                </div>
+                            <div class="md:col-span-2 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
+                                <button type="submit" class="asnet-btn asnet-btn-primary">Simpan Pelanggan</button>
+                                <a href="{{ route('customers.index') }}" class="asnet-btn asnet-btn-secondary">Batal</a>
+                            </div>
             </div>
-        </div>
+        </form>
     </div>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -602,7 +585,7 @@
                     .join(', ');
                 const detail = address?.value.trim() || '';
                 if (address && region && !detail.startsWith(region)) {
-                    address.value = detail ? `${region} — ${detail}` : region;
+                    address.value = detail ? `${region}, ${detail}` : region;
                 }
             });
         });

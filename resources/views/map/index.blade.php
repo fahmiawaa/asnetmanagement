@@ -42,10 +42,6 @@
                     @endforeach
                 </select>
             </label>
-            <button type="button" class="map-period-control">
-                <img src="{{ asset('images/icons/calendar.svg') }}" alt="">
-                Periode
-            </button>
             <button type="submit" class="map-filter-button">
                 <img src="{{ asset('images/icons/filter.svg') }}" alt="">
                 Filter
@@ -64,10 +60,6 @@
                             @endforeach
                         </select>
                     </form>
-                    <div class="map-card-tools">
-                        <button type="button" aria-label="Lokasi saya">⌾</button>
-                        <button type="button" aria-label="Layer peta">▱</button>
-                    </div>
                 </div>
 
                 <div id="customer-map" class="customer-map customer-map-reference" aria-label="Peta lokasi pelanggan ASNet"></div>
@@ -102,7 +94,7 @@
                     <div><i class="legend-dot legend-inactive"></i><span>Non-Aktif</span><b>{{ number_format((int) ($statusCounts->get('inactive', 0))) }}</b></div>
                 </div>
                 <a href="{{ route('customers.index', ['status' => 'unmapped']) }}" class="map-sync-button">
-                    <span>⟳</span> Sinkronisasi Data
+                    Sinkronisasi Data
                 </a>
             </aside>
         </div>
@@ -156,7 +148,7 @@
                             <div><span>Paket</span><b>${escapeHtml(customer.package || '-')}</b></div>
                             <div><span>Status</span><b class="popup-status ${statusClass[customer.status] || 'active'}">● ${escapeHtml(customer.status)}</b></div>
                             <div><span>Alamat</span><b>${escapeHtml(customer.address)}</b></div>
-                            <a href="${escapeHtml(customer.url)}">Buka detail <span>›</span></a>
+                            <a href="${escapeHtml(customer.url)}">Buka detail</a>
                         </div>
                     `);
                     markers.addLayer(marker);

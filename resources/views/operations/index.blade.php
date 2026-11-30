@@ -71,7 +71,7 @@
                     <div class="space-y-3">
                         @forelse ($failedActions as $action)
                             <div class="border border-red-100 rounded p-3">
-                                <p class="font-medium">{{ $action->customer?->name ?? 'Pelanggan tidak tersedia' }} — {{ $action->action }}</p>
+                                <p class="font-medium">{{ $action->customer?->name ?? 'Pelanggan tidak tersedia' }}, {{ $action->action }}</p>
                                 <p class="text-sm text-red-700 mt-1">{{ $action->last_error ?: 'Tidak ada detail error.' }}</p>
                             </div>
                         @empty
