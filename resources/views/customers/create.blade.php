@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="asnet-card p-5 sm:p-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <form method="POST" action="{{ route('customers.store') }}">
             @csrf
             <div class="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
@@ -21,7 +21,7 @@
                                 id="customer_code"
                                 value="{{ old('customer_code') }}"
                                 placeholder="Contoh: AS001"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -40,7 +40,7 @@
                                 name="name"
                                 id="name"
                                 value="{{ old('name') }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -64,7 +64,7 @@
                             <select
                                 name="mikrotik_device_id"
                                 id="mikrotik_device_id"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
                                 @if ($mikrotikDevices->count() !== 1)
@@ -108,7 +108,7 @@
                             <select
                                 name="internet_package_id"
                                 id="internet_package_id"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
                                 <option value="">
@@ -145,7 +145,7 @@
 
                         <div
                             x-data="{ createPppoe: {{ old('create_pppoe_account') ? 'true' : 'false' }} }"
-                            class="customer-pppoe-box md:col-span-2"
+                            class="md:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-4"
                         >
                             <label class="flex items-start gap-3 cursor-pointer">
                                 <input
@@ -163,7 +163,7 @@
                                 </span>
                             </label>
 
-                            <div x-cloak x-show="createPppoe" x-transition class="customer-pppoe-fields mt-4">
+                            <div x-cloak x-show="createPppoe" x-transition class="mt-4 space-y-4 border-t border-slate-200 pt-4">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label for="pppoe_service" class="mb-1.5 block text-xs font-semibold text-slate-700">
@@ -174,7 +174,7 @@
                                             name="pppoe_service"
                                             id="pppoe_service"
                                             value="{{ old('pppoe_service', 'pppoe') }}"
-                                            class="asnet-input mt-1.5"
+                                            class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                         >
                                     </div>
 
@@ -188,7 +188,7 @@
                                             id="pppoe_username"
                                             value="{{ old('pppoe_username') }}"
                                             autocomplete="username"
-                                            class="asnet-input mt-1.5"
+                                            class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                             :required="createPppoe"
                                         >
                                         @error('pppoe_username')
@@ -205,7 +205,7 @@
                                             name="pppoe_password"
                                             id="pppoe_password"
                                             autocomplete="new-password"
-                                            class="asnet-input mt-1.5"
+                                            class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                             :required="createPppoe"
                                         >
                                         <p class="mt-1 text-[11px] text-slate-400">Disimpan terenkripsi di database.</p>
@@ -224,7 +224,7 @@
                                             id="pppoe_profile"
                                             value="{{ old('pppoe_profile') }}"
                                             placeholder="Contoh: 10M"
-                                            class="asnet-input mt-1.5"
+                                            class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                         >
                                     </div>
                                 </div>
@@ -258,7 +258,7 @@
                                 id="whatsapp_number"
                                 value="{{ old('whatsapp_number') }}"
                                 placeholder="Contoh: 08123456789"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
                         </div>
@@ -267,21 +267,21 @@
                             <label class="mb-1.5 block text-xs font-semibold text-slate-700">
                                 Alamat Wilayah
                             </label>
-                            <div class="customer-address-select-grid mt-1" data-region-picker>
-                                <select id="address_province" class="border-gray-300 rounded-md shadow-sm" aria-label="Provinsi">
+                            <div class="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" data-region-picker>
+                                <select id="address_province" class="min-h-[44px] rounded-lg border-slate-200 bg-white px-3 text-xs" aria-label="Provinsi">
                                     <option value="">Memuat provinsi...</option>
                                 </select>
-                                <select id="address_regency" class="border-gray-300 rounded-md shadow-sm" aria-label="Kabupaten atau kota" disabled>
+                                <select id="address_regency" class="min-h-[44px] rounded-lg border-slate-200 bg-white px-3 text-xs" aria-label="Kabupaten atau kota" disabled>
                                     <option value="">Pilih kabupaten/kota</option>
                                 </select>
-                                <select id="address_district" class="border-gray-300 rounded-md shadow-sm" aria-label="Kecamatan" disabled>
+                                <select id="address_district" class="min-h-[44px] rounded-lg border-slate-200 bg-white px-3 text-xs" aria-label="Kecamatan" disabled>
                                     <option value="">Pilih kecamatan</option>
                                 </select>
-                                <select id="address_village" class="border-gray-300 rounded-md shadow-sm" aria-label="Desa atau kelurahan" disabled>
+                                <select id="address_village" class="min-h-[44px] rounded-lg border-slate-200 bg-white px-3 text-xs" aria-label="Desa atau kelurahan" disabled>
                                     <option value="">Pilih desa/kelurahan</option>
                                 </select>
                             </div>
-                            <p class="customer-address-loading" data-region-status>Memuat daftar wilayah...</p>
+                            <p class="mt-1 text-[11px] text-slate-400" data-region-status>Memuat daftar wilayah...</p>
                             <label for="address" class="block mt-3 font-medium text-sm text-gray-700">
                                 Detail Alamat Manual
                             </label>
@@ -290,7 +290,7 @@
                                 name="address"
                                 id="address"
                                 rows="3"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >{{ old('address') }}</textarea>
                             <p class="mt-1 text-[11px] text-slate-400">Isi nama jalan, RT/RW, nomor rumah, dusun, atau patokan. Wilayah pilihan akan disimpan bersama detail ini.</p>
@@ -307,7 +307,7 @@
                                 <button
                                     type="button"
                                     id="use-current-location"
-                                    class="text-[11px] font-medium text-[#026FAF] hover:underline"
+                                    class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline"
                                 >
                                     Gunakan lokasi perangkat
                                 </button>
@@ -325,7 +325,7 @@
                                         min="-90"
                                         max="90"
                                         placeholder="-6.2000000"
-                                        class="asnet-input mt-1.5"
+                                        class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                     >
                                 </div>
                                 <div>
@@ -339,7 +339,7 @@
                                         min="-180"
                                         max="180"
                                         placeholder="106.8166667"
-                                        class="asnet-input mt-1.5"
+                                        class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                     >
                                 </div>
                             </div>
@@ -354,8 +354,8 @@
                                 <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
 
-                            <div class="customer-location-picker">
-                                <p class="customer-location-help">
+                            <div class="mt-3 overflow-hidden rounded-xl border border-slate-200">
+                                <p class="text-[11px] text-slate-500">
                                     Peta dibuka di sekitar Desa Banyuputih, Kabupaten Batang. Klik posisi pelanggan, lalu geser pin untuk menyesuaikan titik secara presisi.
                                 </p>
                                 <div id="customer-location-map" class="customer-location-map"></div>
@@ -372,7 +372,7 @@
                                 name="installation_date"
                                 id="installation_date"
                                 value="{{ old('installation_date') }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                             >
                         </div>
 
@@ -388,7 +388,7 @@
                                 value="{{ old('due_day', 10) }}"
                                 min="1"
                                 max="31"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
                         </div>
@@ -402,13 +402,13 @@
                                 name="notes"
                                 id="notes"
                                 rows="3"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                             >{{ old('notes') }}</textarea>
                         </div>
 
                             <div class="md:col-span-2 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
-                                <button type="submit" class="asnet-btn asnet-btn-primary">Simpan Pelanggan</button>
-                                <a href="{{ route('customers.index') }}" class="asnet-btn asnet-btn-secondary">Batal</a>
+                                <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan Pelanggan</button>
+                                <a href="{{ route('customers.index') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 px-4 text-xs font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50">Batal</a>
                             </div>
             </div>
         </form>

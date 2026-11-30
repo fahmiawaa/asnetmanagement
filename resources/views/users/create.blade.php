@@ -1,18 +1,17 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Tambah User') }}</h2></x-slot>
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <h3 class="text-2xl font-bold mb-6">Tambah User</h3>
-                <form method="POST" action="{{ route('users.store') }}">
-                    @csrf
-                    @include('users._form', ['creating' => true])
-                    <div class="flex gap-3 mt-6">
-                        <button class="bg-blue-600 text-white px-4 py-2 rounded-md">Simpan</button>
-                        <a href="{{ route('users.index') }}" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md">Batal</a>
-                    </div>
-                </form>
-            </div>
+    <x-slot name="header"><h2 class="text-xl font-semibold tracking-tight text-slate-900">{{ __('Tambah User') }}</h2></x-slot>
+
+    <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div class="border-b border-slate-200 px-5 py-4">
+            <h2 class="text-sm font-semibold text-slate-900">Tambah User</h2>
         </div>
-    </div>
+        <form method="POST" action="{{ route('users.store') }}" class="p-5 sm:p-6">
+            @csrf
+            @include('users._form', ['creating' => true])
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-200 pt-5">
+                <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#026FAF] px-4 text-[11px] font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan</button>
+                <a href="{{ route('users.index') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 px-4 text-[11px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50">Batal</a>
+            </div>
+        </form>
+    </section>
 </x-app-layout>

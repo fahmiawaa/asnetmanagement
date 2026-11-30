@@ -8,52 +8,48 @@
         $selectedMapCenter = $areaCenters[$area] ?? [-6.950, 109.935];
     @endphp
 
-    <div class="map-page">
-        <div class="map-page-heading">
+    <div class="space-y-4">
+        <div class="mb-4">
             <div>
-                <h1>Map Pelanggan</h1>
+                <h2 class="text-xl font-semibold tracking-tight text-slate-900">Map Pelanggan</h2>
             </div>
         </div>
 
-        <form method="GET" action="{{ route('map.index') }}" class="map-reference-filters">
-            <label class="map-filter-search">
-                <img src="{{ asset('images/icons/search.svg') }}" alt="">
-                <input type="search" name="q" value="{{ $search }}" placeholder="Cari Pelanggan..." aria-label="Cari pelanggan">
-            </label>
-            <label class="map-filter-select">
-                <select aria-label="Tipe pelanggan">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+            <form method="GET" action="{{ route('map.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <label class="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 transition-colors duration-150 focus-within:border-[#026FAF]">
+                    <img src="{{ asset('images/icons/search.svg') }}" class="h-4 w-4 shrink-0 opacity-60" alt="">
+                    <input type="search" name="q" value="{{ $search }}" placeholder="Cari Pelanggan..." aria-label="Cari pelanggan" class="h-11 min-w-0 flex-1 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400">
+                </label>
+                <select aria-label="Tipe pelanggan" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option>Tipe Pelanggan</option>
                     <option>Semua Pelanggan</option>
                 </select>
-            </label>
-            <label class="map-filter-select">
-                <select aria-label="Status tagihan">
+                <select aria-label="Status tagihan" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option>Status Tagihan</option>
                     <option>Aktif</option>
                     <option>Menunggak</option>
                     <option>Terisolir</option>
                 </select>
-            </label>
-            <label class="map-filter-select">
-                <select name="area" aria-label="Alamat">
+                <select name="area" aria-label="Alamat" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option value="">Semua Alamat</option>
                     @foreach ($areaOptions as $areaOption)
                         <option value="{{ $areaOption }}" @selected($area === $areaOption)>{{ $areaOption }}</option>
                     @endforeach
                 </select>
-            </label>
-            <button type="submit" class="map-filter-button">
-                <img src="{{ asset('images/icons/filter.svg') }}" alt="">
-                Filter
-            </button>
-        </form>
+                <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">
+                    <img src="{{ asset('images/icons/filter.svg') }}" class="h-4 w-4 opacity-80" alt="">
+                    Filter
+                </button>
+            </form>
+        </section>
 
-        <div class="map-reference-layout">
-            <section class="map-reference-card">
-                <div class="map-card-toolbar">
-                    <form method="GET" action="{{ route('map.index') }}" class="map-area-selector-form">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3">
+                    <form method="GET" action="{{ route('map.index') }}" class="min-w-0">
                         <input type="hidden" name="q" value="{{ $search }}">
-                        <select name="area" class="map-area-selector" aria-label="Pilih alamat map" onchange="this.form.submit()">
+                        <select name="area" aria-label="Pilih alamat map" onchange="this.form.submit()" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                             <option value="">Semua Alamat</option>
                             @foreach ($areaOptions as $areaOption)
                                 <option value="{{ $areaOption }}" @selected($area === $areaOption)>{{ $areaOption }}</option>
@@ -62,44 +58,48 @@
                     </form>
                 </div>
 
-                <div id="customer-map" class="customer-map customer-map-reference" aria-label="Peta lokasi pelanggan ASNet"></div>
+                <div id="customer-map" class="h-[520px] w-full bg-slate-100" aria-label="Peta lokasi pelanggan ASNet"></div>
                 @if ($mappedTotal === 0)
-                    <p class="map-no-markers-notice">Belum ada marker pelanggan pada wilayah ini. Peta tetap dapat digeser dan dizoom.</p>
+                    <p class="border-t border-slate-200 px-4 py-3 text-xs text-slate-500">Belum ada marker pelanggan pada wilayah ini. Peta tetap dapat digeser dan dizoom.</p>
                 @endif
 
-                <div class="map-reference-legend">
-                    <span><i class="legend-dot legend-active"></i>Aktif</span>
-                    <span><i class="legend-dot legend-overdue"></i>Tertunda</span>
-                    <span><i class="legend-dot legend-inactive"></i>Non-Aktif</span>
+                <div class="flex flex-wrap items-center gap-4 border-t border-slate-200 px-4 py-3 text-[11px] text-slate-500">
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm bg-emerald-600"></i>Aktif</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm bg-amber-600"></i>Tertunda</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm bg-slate-600"></i>Non-Aktif</span>
                 </div>
             </section>
 
-            <aside class="map-statistics-card">
-                <h2>Statistik Peta</h2>
-                <div class="map-stat-main">
-                    <span class="map-stat-icon"><img src="{{ asset('images/icons/map.svg') }}" alt=""></span>
-                    <div><strong>Pelanggan Dipetakan</strong><b>{{ number_format($mappedTotal) }}</b></div>
-                    <em>{{ $mappedPercentage }}%</em>
+            <aside class="rounded-2xl border border-slate-200 bg-white p-5">
+                <h2 class="text-sm font-semibold text-slate-900">Statistik Peta</h2>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pelanggan Dipetakan</p>
+                        <p class="font-mono text-sm font-bold tabular-nums text-slate-900">{{ $mappedPercentage }}%</p>
+                    </div>
+                    <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">{{ number_format($mappedTotal) }}</p>
+                    <div class="mt-2 h-1.5 w-full bg-slate-100"><span class="block h-full bg-[#026FAF]" style="width: {{ $mappedPercentage }}%"></span></div>
                 </div>
-                <div class="map-progress"><span style="width: {{ $mappedPercentage }}%"></span></div>
-                <div class="map-stat-main map-stat-unmapped">
-                    <span class="map-stat-icon"><img src="{{ asset('images/icons/map.svg') }}" alt=""></span>
-                    <div><strong>Pelanggan Belum Dipetakan</strong><b>{{ number_format($unmappedTotal) }}</b></div>
-                    <em>{{ $unmappedPercentage }}%</em>
+                <div class="mt-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pelanggan Belum Dipetakan</p>
+                        <p class="font-mono text-sm font-bold tabular-nums text-amber-600">{{ $unmappedPercentage }}%</p>
+                    </div>
+                    <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">{{ number_format($unmappedTotal) }}</p>
+                    <div class="mt-2 h-1.5 w-full bg-slate-100"><span class="block h-full bg-amber-600" style="width: {{ $unmappedPercentage }}%"></span></div>
                 </div>
-                <div class="map-progress map-progress-warning"><span style="width: {{ $unmappedPercentage }}%"></span></div>
-                <div class="map-status-list">
-                    <div><i class="legend-dot legend-active"></i><span>Aktif</span><b>{{ number_format((int) ($statusCounts->get('active', 0))) }}</b></div>
-                    <div><i class="legend-dot legend-overdue"></i><span>Tertunda</span><b>{{ number_format((int) ($statusCounts->get('overdue', 0))) }}</b></div>
-                    <div><i class="legend-dot legend-inactive"></i><span>Non-Aktif</span><b>{{ number_format((int) ($statusCounts->get('inactive', 0))) }}</b></div>
+                <div class="mt-5 space-y-2 border-t border-slate-200 pt-4">
+                    <div class="flex items-center justify-between gap-3 text-xs"><span class="inline-flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-sm bg-emerald-600"></i>Aktif</span><b class="font-mono font-semibold tabular-nums text-slate-900">{{ number_format((int) ($statusCounts->get('active', 0))) }}</b></div>
+                    <div class="flex items-center justify-between gap-3 text-xs"><span class="inline-flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-sm bg-amber-600"></i>Tertunda</span><b class="font-mono font-semibold tabular-nums text-slate-900">{{ number_format((int) ($statusCounts->get('overdue', 0))) }}</b></div>
+                    <div class="flex items-center justify-between gap-3 text-xs"><span class="inline-flex items-center gap-2 text-slate-600"><i class="h-2.5 w-2.5 rounded-sm bg-slate-600"></i>Non-Aktif</span><b class="font-mono font-semibold tabular-nums text-slate-900">{{ number_format((int) ($statusCounts->get('inactive', 0))) }}</b></div>
                 </div>
-                <a href="{{ route('customers.index', ['status' => 'unmapped']) }}" class="map-sync-button">
+                <a href="{{ route('customers.index', ['status' => 'unmapped']) }}" class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">
                     Sinkronisasi Data
                 </a>
             </aside>
         </div>
 
-        <div class="map-reference-footer">© 2024 ASNet Billing Management.<br>Semua hak dilindungi. Versi 2.1.0</div>
+        <p class="pt-2 text-[11px] text-slate-400">© 2024 ASNet Billing Management. Semua hak dilindungi. Versi 2.1.0</p>
     </div>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">

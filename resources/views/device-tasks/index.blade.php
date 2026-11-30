@@ -1,111 +1,107 @@
 <x-app-layout>
-    <div class="customer-list-page ont-list-page">
-        <div class="reference-page-heading">
+    <div class="space-y-4">
+        <div class="mb-4">
             <div>
-                <h1>Task Perangkat</h1>
-                <p class="ont-muted">Summon, reboot, dan perubahan WiFi yang dikirim ke GenieACS beserta hasil verifikasinya.</p>
+                <h2 class="text-xl font-semibold tracking-tight text-slate-900">Task Perangkat</h2>
+                <p class="mt-1 text-[13px] text-slate-500">Summon, reboot, dan perubahan WiFi yang dikirim ke GenieACS beserta hasil verifikasinya.</p>
             </div>
         </div>
 
         @if (! $tasksEnabled)
-            <div class="ont-banner ont-banner-warning" role="status">
+            <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800" role="status">
                 Task perangkat dinonaktifkan melalui konfigurasi <code>GENIEACS_TASKS_ENABLED</code>.
             </div>
         @endif
 
-        <div class="reference-content-card customer-list-card">
-            <form method="GET" action="{{ route('device-tasks.index') }}" class="ont-list-filters">
-                <select name="type" aria-label="Filter tipe task">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+            <form method="GET" action="{{ route('device-tasks.index') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <select name="type" aria-label="Filter tipe task" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option value="">Semua Tipe</option>
                     @foreach ($typeLabels as $value => $label)
                         <option value="{{ $value }}" @selected($type === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <select name="status" aria-label="Filter status task">
+                <select name="status" aria-label="Filter status task" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option value="">Semua Status</option>
                     @foreach ($statusLabels as $value => $label)
                         <option value="{{ $value }}" @selected($status === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="customer-filter-button">Filter</button>
+                <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Filter</button>
             </form>
 
-            @error('status')<p class="ont-form-error">{{ $message }}</p>@enderror
-            @error('type')<p class="ont-form-error">{{ $message }}</p>@enderror
+            @error('status')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
+            @error('type')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
 
-            <div class="reference-table-panel customer-table-panel">
+            <div class="mt-4 overflow-hidden rounded-xl border border-slate-200">
                 <div class="overflow-x-auto">
-                    <table class="customer-reference-table ont-table">
-                        <thead>
+                    <table class="w-full min-w-[1000px] border-collapse text-left">
+                        <thead class="bg-slate-100/80">
                             <tr>
-                                <th>Dibuat</th>
-                                <th>Perangkat</th>
-                                <th>Pelanggan</th>
-                                <th>Tipe</th>
-                                <th>Status</th>
-                                <th>Ringkasan</th>
-                                <th>Percobaan</th>
-                                <th>Pemohon</th>
-                                <th>Tindakan</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Dibuat</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Perangkat</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pelanggan</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tipe</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Status</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ringkasan</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Percobaan</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pemohon</th>
+                                <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tindakan</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="divide-y divide-slate-100">
                             @forelse ($tasks as $task)
-                                <tr>
-                                    <td>{{ $task->created_at->format('d M Y H:i:s') }}</td>
-                                    <td>
-                                        <a href="{{ route('ont-devices.show', $task->ontDevice) }}">
-                                            <strong>{{ $task->ontDevice->serial_number ?? $task->ontDevice->genieacs_device_id }}</strong>
-                                        </a>
-                                        <small class="ont-muted">{{ $task->ontDevice->genieacs_device_id }}</small>
+                                <tr class="transition-colors duration-150 hover:bg-slate-50">
+                                    <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-500">{{ $task->created_at->format('d M Y H:i:s') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-2.5">
+                                        <a href="{{ route('ont-devices.show', $task->ontDevice) }}" class="font-mono text-xs font-semibold tabular-nums text-[#026FAF] hover:underline">{{ $task->ontDevice->serial_number ?? $task->ontDevice->genieacs_device_id }}</a>
+                                        <p class="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">{{ $task->ontDevice->genieacs_device_id }}</p>
                                     </td>
-                                    <td>
+                                    <td class="whitespace-nowrap px-4 py-2.5">
                                         @if ($task->ontDevice->customer)
-                                            <strong>{{ $task->ontDevice->customer->name }}</strong>
-                                            <small class="ont-muted">{{ $task->ontDevice->customer->customer_code }}</small>
+                                            <p class="text-xs font-semibold text-slate-900">{{ $task->ontDevice->customer->name }}</p>
+                                            <p class="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">{{ $task->ontDevice->customer->customer_code }}</p>
                                         @else
-                                            <span class="status-badge status-unmapped">Belum dipetakan</span>
+                                            <span class="inline-flex items-center rounded-md bg-slate-600 px-2 py-0.5 text-[10px] font-semibold text-white">Belum dipetakan</span>
                                         @endif
                                     </td>
-                                    <td>{{ $typeLabels[$task->type] ?? $task->type }}</td>
-                                    <td><span class="status-badge ont-status-{{ $task->status === 'verified' ? 'online' : ($task->status === 'failed' ? 'offline' : 'unknown') }}">{{ $statusLabels[$task->status] ?? $task->status }}</span></td>
-                                    <td>
+                                    <td class="whitespace-nowrap px-4 py-2.5 text-xs text-slate-600">{{ $typeLabels[$task->type] ?? $task->type }}</td>
+                                    <td class="whitespace-nowrap px-4 py-2.5"><span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold text-white {{ $task->status === 'verified' ? 'bg-emerald-600' : ($task->status === 'failed' ? 'bg-red-600' : 'bg-amber-600') }}">{{ $statusLabels[$task->status] ?? $task->status }}</span></td>
+                                    <td class="px-4 py-2.5 text-xs text-slate-600">
                                         @if ($task->safe_summary['ssid'] ?? null)
-                                            SSID: <strong>{{ $task->safe_summary['ssid'] }}</strong>
+                                            SSID: <strong class="font-mono tabular-nums text-slate-900">{{ $task->safe_summary['ssid'] }}</strong>
                                         @else
                                             {{ $typeLabels[$task->type] ?? $task->type }}
                                         @endif
                                         @if ($task->error_message)
-                                            <small class="ont-muted" title="{{ $task->error_message }}">{{ $task->error_message }}</small>
+                                            <p class="mt-0.5 text-[11px] text-red-600" title="{{ $task->error_message }}">{{ $task->error_message }}</p>
                                         @endif
                                     </td>
-                                    <td>{{ $task->attempts }}</td>
-                                    <td>{{ $task->requestedBy->name ?? '-' }}</td>
-                                    <td>
-                                        <div class="customer-table-actions">
-                                            @if ($task->isOpen() && in_array(Auth::user()->role, ['owner', 'teknisi'], true))
-                                                <form method="POST" action="{{ route('device-tasks.cancel', $task) }}"
-                                                    onsubmit="return confirm('Batalkan task ini?')">
-                                                    @csrf
-                                                    <button type="submit" class="table-view-button">Batalkan</button>
-                                                </form>
-                                            @else
-                                                <a href="{{ route('ont-devices.show', $task->ontDevice) }}" class="table-view-button"><img src="{{ asset('images/icons/eye.svg') }}" alt=""> Detail</a>
-                                            @endif
-                                        </div>
+                                    <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $task->attempts }}</td>
+                                    <td class="whitespace-nowrap px-4 py-2.5 text-xs text-slate-600">{{ $task->requestedBy->name ?? '-' }}</td>
+                                    <td class="whitespace-nowrap px-4 py-2.5 text-right">
+                                        @if ($task->isOpen() && in_array(Auth::user()->role, ['owner', 'teknisi'], true))
+                                            <form method="POST" action="{{ route('device-tasks.cancel', $task) }}"
+                                                onsubmit="return confirm('Batalkan task ini?')">
+                                                @csrf
+                                                <button type="submit" class="inline-flex min-h-[44px] items-center rounded-lg bg-red-600 px-2 text-[11px] font-semibold text-white transition-colors duration-150 hover:bg-red-700">Batalkan</button>
+                                            </form>
+                                        @else
+                                            <a href="{{ route('ont-devices.show', $task->ontDevice) }}" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 px-2 text-[11px] font-medium text-[#026FAF] transition-colors duration-150 hover:bg-slate-50"><img src="{{ asset('images/icons/eye.svg') }}" class="mr-1 h-4 w-4 opacity-60" alt=""> Detail</a>
+                                        @endif
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="9" class="empty-table">Belum ada task perangkat tercatat.</td></tr>
+                                <tr><td colspan="9" class="px-4 py-6 text-center text-xs text-slate-400">Belum ada task perangkat tercatat.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-                <div class="customer-table-footer">
-                    <span>Menampilkan {{ $tasks->firstItem() ?? 0 }}-{{ $tasks->lastItem() ?? 0 }} dari {{ $tasks->total() }} data</span>
-                    <div>{{ $tasks->onEachSide(1)->links() }}</div>
+                <div class="flex flex-col gap-3 border-t border-slate-200 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="font-mono text-[11px] tabular-nums text-slate-500">Menampilkan {{ $tasks->firstItem() ?? 0 }}-{{ $tasks->lastItem() ?? 0 }} dari {{ $tasks->total() }} data</p>
+                    <div class="min-w-0">{{ $tasks->onEachSide(1)->links() }}</div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </x-app-layout>

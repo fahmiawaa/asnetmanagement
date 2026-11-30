@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="asnet-card p-5 sm:p-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <form method="POST" action="{{ route('customers.update', $customer) }}">
             @csrf
             @method('PUT')
@@ -21,7 +21,7 @@
                                 name="customer_code"
                                 id="customer_code"
                                 value="{{ old('customer_code', $customer->customer_code) }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -40,7 +40,7 @@
                                 name="name"
                                 id="name"
                                 value="{{ old('name', $customer->name) }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -57,7 +57,7 @@
                             <select
                                 name="internet_package_id"
                                 id="internet_package_id"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
                                 <option value="">Pilih Paket Internet</option>
@@ -91,7 +91,7 @@
                             <select
                                 name="pppoe_account_id"
                                 id="pppoe_account_id"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                             >
                                 <option value="">
                                     Belum dipetakan
@@ -137,7 +137,7 @@
                                 name="whatsapp_number"
                                 id="whatsapp_number"
                                 value="{{ old('whatsapp_number', $customer->whatsapp_number) }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -155,7 +155,7 @@
                                 name="address"
                                 id="address"
                                 rows="3"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >{{ old('address', $customer->address) }}</textarea>
 
@@ -172,7 +172,7 @@
                                 <button
                                     type="button"
                                     id="use-current-location"
-                                    class="text-[11px] font-medium text-[#026FAF] hover:underline"
+                                    class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline"
                                 >
                                     Gunakan lokasi perangkat
                                 </button>
@@ -190,7 +190,7 @@
                                         min="-90"
                                         max="90"
                                         placeholder="-6.2000000"
-                                        class="asnet-input mt-1.5"
+                                        class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                     >
                                 </div>
                                 <div>
@@ -204,7 +204,7 @@
                                         min="-180"
                                         max="180"
                                         placeholder="106.8166667"
-                                        class="asnet-input mt-1.5"
+                                        class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                     >
                                 </div>
                             </div>
@@ -219,8 +219,8 @@
                                 <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p>
                             @enderror
 
-                            <div class="customer-location-picker">
-                                <p class="customer-location-help">
+                            <div class="mt-3 overflow-hidden rounded-xl border border-slate-200">
+                                <p class="text-[11px] text-slate-500">
                                     Peta dibuka di sekitar Desa Banyuputih, Kabupaten Batang. Klik posisi pelanggan, lalu geser pin untuk menyesuaikan titik secara presisi.
                                 </p>
                                 <div id="customer-location-map" class="customer-location-map"></div>
@@ -237,7 +237,7 @@
                                 name="installation_date"
                                 id="installation_date"
                                 value="{{ old('installation_date', optional($customer->installation_date)->format('Y-m-d')) }}"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                             >
 
                             @error('installation_date')
@@ -257,7 +257,7 @@
                                 value="{{ old('due_day', $customer->due_day) }}"
                                 min="1"
                                 max="31"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                                 required
                             >
 
@@ -275,7 +275,7 @@
                                 name="notes"
                                 id="notes"
                                 rows="3"
-                                class="asnet-input mt-1.5"
+                                class="mt-1.5 min-h-[44px] w-full rounded-lg border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#026FAF] focus:ring-[#026FAF]"
                             >{{ old('notes', $customer->notes) }}</textarea>
 
                             @error('notes')
@@ -284,8 +284,8 @@
                         </div>
 
                             <div class="md:col-span-2 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
-                                <button type="submit" class="asnet-btn asnet-btn-primary">Simpan Perubahan</button>
-                                <a href="{{ route('customers.index') }}" class="asnet-btn asnet-btn-secondary">Batal</a>
+                                <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan Perubahan</button>
+                                <a href="{{ route('customers.index') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 px-4 text-xs font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50">Batal</a>
                             </div>
             </div>
         </form>

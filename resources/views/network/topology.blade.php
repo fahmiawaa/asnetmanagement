@@ -7,15 +7,15 @@
         $stats = $graph['stats'];
     @endphp
 
-    <div class="topology-page">
-        <div class="reference-page-heading">
+    <div class="space-y-4">
+        <div class="mb-4">
             <div>
-                <h1>Topologi PON</h1>
+                <h2 class="text-xl font-semibold tracking-tight text-slate-900">Topologi PON</h2>
             </div>
         </div>
 
         @if ($errors->any())
-            <div class="ont-banner ont-banner-error" role="alert">
+            <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700" role="alert">
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -24,69 +24,69 @@
             </div>
         @endif
 
-        <div class="ont-stats-grid topo-stats">
-            <div class="ont-stat-card"><span>Node</span><strong>{{ $stats['nodes'] }}</strong></div>
-            <div class="ont-stat-card"><span>Link</span><strong>{{ $stats['links'] }}</strong></div>
-            <div class="ont-stat-card"><span>Node ONT</span><strong>{{ $stats['ont_nodes'] }}</strong></div>
-            <div class="ont-stat-card"><span>Belum Terhubung</span><strong>{{ $stats['orphans'] }}</strong><small>node tanpa parent</small></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Node</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $stats['nodes'] }}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Link</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $stats['links'] }}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Node ONT</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $stats['ont_nodes'] }}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Belum Terhubung</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-red-600">{{ $stats['orphans'] }}</p><p class="mt-1 text-[11px] text-slate-400">node tanpa parent</p></div>
         </div>
 
-        <div class="topo-layout">
-            <section class="detail-reference-card topo-map-card">
-                <div class="topo-legend" aria-label="Legenda">
-                    <span><i class="topo-swatch" style="background:#16a34a"></i>Baik</span>
-                    <span><i class="topo-swatch" style="background:#2563eb"></i>Overload</span>
-                    <span><i class="topo-swatch" style="background:#d98916"></i>Warning</span>
-                    <span><i class="topo-swatch" style="background:#d45263"></i>Kritis</span>
-                    <span><i class="topo-swatch" style="background:#8a94a6"></i>Unknown</span>
-                    <span class="topo-legend-note">Garis beranimasi = online · animasi lambat = warning · putus-putus redup = offline</span>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <section class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-600" aria-label="Legenda">
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:#16a34a"></i>Baik</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:#2563eb"></i>Overload</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:#d98916"></i>Warning</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:#d45263"></i>Kritis</span>
+                    <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-2.5 shrink-0 rounded-sm" style="background:#8a94a6"></i>Unknown</span>
+                    <span class="text-slate-400">Garis beranimasi = online · animasi lambat = warning · putus-putus redup = offline</span>
                 </div>
-                <div class="topo-toolbar">
+                <div class="mt-3 flex flex-wrap gap-2">
                     @if ($canManage)
-                        <button type="button" class="topo-tool-btn" id="btn-add-node">
+                        <button type="button" class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50 [&.active]:bg-slate-900 [&.active]:text-white" id="btn-add-node">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                             Tambah Item
                         </button>
-                        <button type="button" class="topo-tool-btn" id="btn-add-link">
+                        <button type="button" class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50 [&.active]:bg-slate-900 [&.active]:text-white" id="btn-add-link">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                             Tambah Kabel
                         </button>
                     @endif
                 </div>
-                <div id="topology-map" class="topology-map"></div>
-                <p id="topology-map-hint" class="ont-muted" hidden></p>
+                <div id="topology-map" class="mt-3 h-[560px] w-full rounded-xl border border-slate-200 bg-slate-100 [&.is-picking]:cursor-crosshair"></div>
+                <p id="topology-map-hint" class="mt-2 text-[11px] text-slate-500" hidden></p>
             </section>
 
-            <aside class="topo-side">
-                <section class="detail-reference-card" id="topo-empty-panel">
-                    <h2>Detail</h2>
-                    <p class="ont-muted">Pilih node dari peta untuk melihat detail{{ $canManage ? ' dan mengubahnya' : '' }}.</p>
+            <aside class="min-w-0 space-y-4">
+                <section class="rounded-2xl border border-slate-200 bg-white p-5" id="topo-empty-panel">
+                    <h2 class="text-sm font-semibold text-slate-900">Detail</h2>
+                    <p class="mt-2 text-[11px] text-slate-400">Pilih node dari peta untuk melihat detail{{ $canManage ? ' dan mengubahnya' : '' }}.</p>
                 </section>
 
-                <section class="detail-reference-card topo-detail-card" id="topo-node-panel" hidden>
-                    <div class="detail-card-heading">
+                <section class="rounded-2xl border border-slate-200 bg-white p-5" id="topo-node-panel" hidden>
+                    <div class="flex flex-wrap items-center justify-between gap-3 [&_.status-badge]:inline-flex [&_.status-badge]:items-center [&_.status-badge]:rounded-md [&_.status-badge]:px-2 [&_.status-badge]:py-0.5 [&_.status-badge]:text-[10px] [&_.status-badge]:font-semibold [&_.status-badge]:text-white [&_.status-active]:bg-emerald-600 [&_.status-inactive]:bg-red-600 [&_.status-unmapped]:bg-slate-600">
                         <h2 id="node-title">Node</h2>
                         <span class="status-badge" data-field="status"></span>
                     </div>
 
-                    <h3 class="ont-subheading">Identitas Node</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Identitas Node</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Tipe</dt><dd data-field="type"></dd></div>
                         <div><dt>Kode</dt><dd data-field="code"></dd></div>
                         <div><dt>Teknologi</dt><dd data-field="technology"></dd></div>
                         <div><dt>Urutan</dt><dd data-field="sort"></dd></div>
                     </dl>
 
-                    <h3 class="ont-subheading">Lokasi</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Lokasi</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Latitude</dt><dd data-field="lat"></dd></div>
                         <div><dt>Longitude</dt><dd data-field="lng"></dd></div>
                         <div><dt>Sumber Koordinat</dt><dd data-field="coord-source"></dd></div>
                         <div><dt>Parent</dt><dd data-field="parent"></dd></div>
                     </dl>
 
-                    <h3 class="ont-subheading">Ringkasan ONT</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ringkasan ONT</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Total ONT</dt><dd data-field="ont-total"></dd></div>
                         <div><dt>Online</dt><dd data-field="ont-online"></dd></div>
                         <div><dt>Warning</dt><dd data-field="ont-warning"></dd></div>
@@ -94,74 +94,74 @@
                     </dl>
 
                     <div id="node-ont-block" hidden>
-                        <h3 class="ont-subheading">Perangkat ONT</h3>
-                        <dl class="ont-dl">
+                        <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Perangkat ONT</h3>
+                        <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                             <div><dt>Serial</dt><dd data-field="ont-serial"></dd></div>
                             <div><dt>Pelanggan</dt><dd data-field="ont-customer"></dd></div>
                             <div><dt>RX Power</dt><dd data-field="ont-rx"></dd></div>
                             <div><dt>Status ACS</dt><dd data-field="ont-status"></dd></div>
                             <div><dt>Last Inform</dt><dd data-field="ont-inform"></dd></div>
                         </dl>
-                        <a id="node-ont-link" href="{{ route('ont-devices.index') }}" class="table-view-button">Buka detail ONT</a>
+                        <a id="node-ont-link" href="{{ route('ont-devices.index') }}" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 px-2 text-[11px] font-medium text-[#026FAF] transition-colors duration-150 hover:bg-slate-50">Buka detail ONT</a>
                     </div>
 
-                    <h3 class="ont-subheading">Port</h3>
-                    <ul id="node-ports" class="topo-ports"></ul>
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Port</h3>
+                    <ul id="node-ports" class="mt-3 space-y-1 [&>li]:rounded-lg [&>li]:border [&>li]:border-slate-200 [&>li]:bg-slate-50 [&>li]:px-3 [&>li]:py-2 [&>li]:font-mono [&>li]:text-[11px] [&>li]:tabular-nums [&>li]:text-slate-700 [&>li.ont-muted]:border-transparent [&>li.ont-muted]:bg-transparent [&>li.ont-muted]:text-slate-400"></ul>
 
-                    <button type="button" id="node-edit-link" class="customer-filter-button" hidden>Edit kabel masuk</button>
+                    <button type="button" id="node-edit-link" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]" hidden>Edit kabel masuk</button>
 
                     @if ($canManage)
-                        <h3 class="ont-subheading">Ubah node</h3>
-                        <form method="POST" id="form-node-edit" class="topo-form">
+                        <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ubah node</h3>
+                        <form method="POST" id="form-node-edit" class="mt-3 space-y-3">
                             @csrf
                             @method('PATCH')
-                            <label>Nama<input type="text" name="name" id="edit-name" required maxlength="255"></label>
-                            <label>Kode<input type="text" name="code" id="edit-code" maxlength="50"></label>
-                            <label>Teknologi
-                                <select name="technology" id="edit-technology">
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nama<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="text" name="name" id="edit-name" required maxlength="255"></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kode<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="text" name="code" id="edit-code" maxlength="50"></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Teknologi
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="technology" id="edit-technology">
                                     @foreach ($technologies as $technology)
                                         <option value="{{ $technology }}">{{ strtoupper($technology) }}</option>
                                     @endforeach
                                 </select>
                             </label>
-                            <label>Parent<select name="parent_id" id="edit-parent"></select></label>
-                            <div class="topo-row">
-                                <label>Latitude<input type="number" name="latitude" id="edit-lat" step="any" min="-90" max="90"></label>
-                                <label>Longitude<input type="number" name="longitude" id="edit-lng" step="any" min="-180" max="180"></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Parent<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="parent_id" id="edit-parent"></select></label>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Latitude<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="latitude" id="edit-lat" step="any" min="-90" max="90"></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Longitude<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="longitude" id="edit-lng" step="any" min="-180" max="180"></label>
                             </div>
-                            <button type="button" class="topo-link-button" data-pick="edit">Ambil koordinat dari peta</button>
-                            <label>Urutan<input type="number" name="sort_order" id="edit-sort" min="0" max="100000"></label>
-                            <label class="topo-check"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" id="edit-active"> Aktif</label>
-                            <button type="submit" class="customer-filter-button">Simpan Node</button>
+                            <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" data-pick="edit">Ambil koordinat dari peta</button>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Urutan<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="sort_order" id="edit-sort" min="0" max="100000"></label>
+                            <label class="flex min-h-[44px] items-center gap-2 text-xs text-slate-700"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" id="edit-active" class="h-4 w-4 rounded border-slate-300 text-[#026FAF] focus:ring-[#026FAF]"> Aktif</label>
+                            <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan Node</button>
                         </form>
 
-                        <h3 class="ont-subheading">Tambah port</h3>
-                        <form method="POST" id="form-port" class="topo-form">
+                        <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tambah port</h3>
+                        <form method="POST" id="form-port" class="mt-3 space-y-3">
                             @csrf
-                            <div class="topo-row">
-                                <label>Nomor<input type="number" name="port_number" min="1" max="999" required></label>
-                                <label>Tipe
-                                    <select name="port_type">
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nomor<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="port_number" min="1" max="999" required></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tipe
+                                    <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="port_type">
                                         @foreach ($portTypes as $portType)
                                             <option value="{{ $portType }}">{{ $portType }}</option>
                                         @endforeach
                                     </select>
                                 </label>
-                                <label>Kapasitas<input type="number" name="capacity" min="1" max="1024"></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kapasitas<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="capacity" min="1" max="1024"></label>
                             </div>
-                            <button type="submit" class="customer-filter-button">Tambah Port</button>
+                            <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Tambah Port</button>
                         </form>
                     @endif
                 </section>
 
-                <section class="detail-reference-card topo-detail-card" id="topo-link-panel" hidden>
-                    <div class="detail-card-heading">
-                        <h2>Kabel</h2>
+                <section class="rounded-2xl border border-slate-200 bg-white p-5" id="topo-link-panel" hidden>
+                    <div class="flex flex-wrap items-center justify-between gap-3 [&_.status-badge]:inline-flex [&_.status-badge]:items-center [&_.status-badge]:rounded-md [&_.status-badge]:px-2 [&_.status-badge]:py-0.5 [&_.status-badge]:text-[10px] [&_.status-badge]:font-semibold [&_.status-badge]:text-white [&_.status-active]:bg-emerald-600 [&_.status-inactive]:bg-red-600 [&_.status-unmapped]:bg-slate-600">
+                        <h2 class="text-sm font-semibold text-slate-900">Kabel</h2>
                         <span class="status-badge" data-field="link-status"></span>
                     </div>
 
-                    <h3 class="ont-subheading">Identitas Kabel</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Identitas Kabel</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Jenis Kabel</dt><dd data-field="link-type"></dd></div>
                         <div><dt>Dari</dt><dd data-field="link-from"></dd></div>
                         <div><dt>Ke</dt><dd data-field="link-to"></dd></div>
@@ -169,116 +169,116 @@
                         <div><dt>Port Tujuan</dt><dd data-field="link-to-port"></dd></div>
                     </dl>
 
-                    <h3 class="ont-subheading">Pengukuran</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pengukuran</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Panjang Kabel (otomatis)</dt><dd data-field="link-recorded-length"></dd></div>
                         <div><dt>Redaman Ukur</dt><dd data-field="link-measured-text"></dd></div>
                         <div><dt>Redaman Hitung</dt><dd data-field="link-calculated-text"></dd></div>
                     </dl>
-                    <p class="ont-muted">Panjang kabel dihitung otomatis dari skala peta dan mengikuti posisi node maupun waypoint terbaru.</p>
+                    <p class="mt-2 text-[11px] text-slate-400">Panjang kabel dihitung otomatis dari skala peta dan mengikuti posisi node maupun waypoint terbaru.</p>
 
-                    <h3 class="ont-subheading">Kualitas &amp; Pelanggan</h3>
-                    <dl class="ont-dl">
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kualitas &amp; Pelanggan</h3>
+                    <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                         <div><dt>Kualitas RX</dt><dd data-field="link-quality"></dd></div>
                         <div><dt>Status ACS</dt><dd data-field="link-acs"></dd></div>
                         <div><dt>ONT Hilir</dt><dd data-field="link-summary"></dd></div>
                     </dl>
 
                     @if ($canManage)
-                        <form method="POST" id="form-link" class="topo-form">
+                        <form method="POST" id="form-link" class="mt-3 space-y-3">
                             @csrf
                             @method('PATCH')
-                            <h3 class="ont-subheading">Ubah Kabel</h3>
-                            <label>Jenis Kabel
-                                <select name="cable_type" id="link-type-select">
+                            <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ubah Kabel</h3>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jenis Kabel
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="cable_type" id="link-type-select">
                                     <option value="">(belum ditentukan)</option>
                                     @foreach ($cableTypes as $cableKey => $cableLabel)
                                         <option value="{{ $cableKey }}">{{ $cableLabel }}</option>
                                     @endforeach
                                 </select>
                             </label>
-                            <div class="topo-row">
-                                <label>Port asal<select name="from_port_id" id="link-from-port"></select></label>
-                                <label>Port tujuan<select name="to_port_id" id="link-to-port"></select></label>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Port asal<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="from_port_id" id="link-from-port"></select></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Port tujuan<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="to_port_id" id="link-to-port"></select></label>
                             </div>
-                            <div class="topo-row">
-                                <label>Status
-                                    <select name="status" id="link-status">
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Status
+                                    <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="status" id="link-status">
                                         @foreach ($linkStatuses as $linkStatus)
                                             <option value="{{ $linkStatus }}">{{ $linkStatus }}</option>
                                         @endforeach
                                     </select>
                                 </label>
                             </div>
-                            <div class="topo-row">
-                                <label>Redaman ukur (dB)<input type="number" name="measured_attenuation_db" id="link-measured" step="any" min="0" max="100"></label>
-                                <label>Redaman hitung (dB)<input type="number" name="calculated_attenuation_db" id="link-calculated" step="any" min="0" max="100"></label>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Redaman ukur (dB)<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="measured_attenuation_db" id="link-measured" step="any" min="0" max="100"></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Redaman hitung (dB)<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="calculated_attenuation_db" id="link-calculated" step="any" min="0" max="100"></label>
                             </div>
-                            <label>Waypoint (JSON [[lat,lng],...])
-                                <textarea name="path_coordinates" id="link-path" rows="4" spellcheck="false"></textarea>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Waypoint (JSON [[lat,lng],...])
+                                <textarea class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="path_coordinates" id="link-path" rows="4" spellcheck="false"></textarea>
                             </label>
-                            <div class="topo-row">
-                                <button type="button" class="topo-link-button" id="waypoint-toggle">Tambah waypoint dari peta</button>
-                                <button type="button" class="topo-link-button" id="waypoint-undo">Hapus titik terakhir</button>
-                                <button type="button" class="topo-link-button" id="waypoint-clear">Kosongkan</button>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" id="waypoint-toggle">Tambah waypoint dari peta</button>
+                                <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" id="waypoint-undo">Hapus titik terakhir</button>
+                                <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" id="waypoint-clear">Kosongkan</button>
                             </div>
-                            <button type="submit" class="customer-filter-button">Simpan Kabel</button>
+                            <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan Kabel</button>
                         </form>
                     @else
-                        <dl class="ont-dl">
+                        <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                             <div><dt>Jumlah waypoint</dt><dd data-field="link-waypoints"></dd></div>
                         </dl>
                     @endif
                 </section>
 
                 @if ($canManage)
-                    <section class="detail-reference-card" id="topo-create-panel" hidden>
-                        <h2>Tambah Node</h2>
-                        <form method="POST" action="{{ route('network.nodes.store') }}" class="topo-form" id="form-node-create">
+                    <section class="rounded-2xl border border-slate-200 bg-white p-5" id="topo-create-panel" hidden>
+                        <h2 class="text-sm font-semibold text-slate-900">Tambah Node</h2>
+                        <form method="POST" action="{{ route('network.nodes.store') }}" class="mt-3 space-y-3" id="form-node-create">
                             @csrf
-                            <label>Tipe
-                                <select name="type" id="create-type" required>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tipe
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="type" id="create-type" required>
                                     @foreach ($nodeTypes as $nodeType)
                                         <option value="{{ $nodeType }}">{{ $typeLabels[$nodeType] }}</option>
                                     @endforeach
                                 </select>
                             </label>
-                            <label>Parent<select name="parent_id" id="create-parent"></select></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Parent<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="parent_id" id="create-parent"></select></label>
                             <label id="create-ont-wrap" hidden>Perangkat ONT
-                                <select name="ont_device_id" id="create-ont">
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="ont_device_id" id="create-ont">
                                     <option value="">Pilih ONT...</option>
                                     @foreach ($ontOptions as $option)
                                         <option value="{{ $option['id'] }}">{{ $option['label'] }}</option>
                                     @endforeach
                                 </select>
                             </label>
-                            <label>Nama<input type="text" name="name" id="create-name" required maxlength="255"></label>
-                            <label>Kode<input type="text" name="code" maxlength="50"></label>
-                            <label>Teknologi
-                                <select name="technology">
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nama<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="text" name="name" id="create-name" required maxlength="255"></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kode<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="text" name="code" maxlength="50"></label>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Teknologi
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="technology">
                                     @foreach ($technologies as $technology)
                                         <option value="{{ $technology }}" @selected($technology === 'unknown')>{{ strtoupper($technology) }}</option>
                                     @endforeach
                                 </select>
                             </label>
-                            <div class="topo-row">
-                                <label>Latitude<input type="number" name="latitude" id="create-lat" step="any" min="-90" max="90"></label>
-                                <label>Longitude<input type="number" name="longitude" id="create-lng" step="any" min="-180" max="180"></label>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Latitude<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="latitude" id="create-lat" step="any" min="-90" max="90"></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Longitude<input class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" type="number" name="longitude" id="create-lng" step="any" min="-180" max="180"></label>
                             </div>
-                            <button type="button" class="topo-link-button" data-pick="create">Ambil koordinat dari peta</button>
-                            <button type="submit" class="customer-filter-button">Tambah Node</button>
+                            <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" data-pick="create">Ambil koordinat dari peta</button>
+                            <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Tambah Node</button>
                         </form>
                     </section>
 
-                    <section class="detail-reference-card topo-detail-card" id="topo-cable-panel" hidden>
-                        <div class="detail-card-heading"><h2>Tambah Kabel</h2></div>
+                    <section class="rounded-2xl border border-slate-200 bg-white p-5" id="topo-cable-panel" hidden>
+                        <div class="flex flex-wrap items-center justify-between gap-3 [&_.status-badge]:inline-flex [&_.status-badge]:items-center [&_.status-badge]:rounded-md [&_.status-badge]:px-2 [&_.status-badge]:py-0.5 [&_.status-badge]:text-[10px] [&_.status-badge]:font-semibold [&_.status-badge]:text-white [&_.status-active]:bg-emerald-600 [&_.status-inactive]:bg-red-600 [&_.status-unmapped]:bg-slate-600"><h2 class="text-sm font-semibold text-slate-900">Tambah Kabel</h2></div>
 
-                        <form method="POST" action="{{ route('network.links.store') }}" class="topo-form" id="form-cable-create">
+                        <form method="POST" action="{{ route('network.links.store') }}" class="mt-3 space-y-3" id="form-cable-create">
                             @csrf
 
-                            <h3 class="ont-subheading">1. Pilih Jenis Kabel</h3>
-                            <label>Jenis Kabel
-                                <select name="cable_type" id="cable-type" required>
+                            <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">1. Pilih Jenis Kabel</h3>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jenis Kabel
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="cable_type" id="cable-type" required>
                                     <option value="">(pilih jenis kabel)</option>
                                     @foreach ($cableTypes as $cableKey => $cableLabel)
                                         <option value="{{ $cableKey }}">{{ $cableLabel }}</option>
@@ -286,39 +286,39 @@
                                 </select>
                             </label>
 
-                            <h3 class="ont-subheading">2. Tentukan Titik Kabel</h3>
-                            <p class="ont-muted">Klik pada peta untuk menambahkan titik jalur kabel, atau klik node untuk menyambungkan ke node tersebut.</p>
-                            <div class="topo-row">
-                                <label>Node asal<select name="from_node_id" id="cable-from-node"><option value="">(Bebas)</option></select></label>
-                                <label>Node tujuan<select name="to_node_id" id="cable-to-node"><option value="">(Bebas)</option></select></label>
+                            <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">2. Tentukan Titik Kabel</h3>
+                            <p class="mt-2 text-[11px] text-slate-400">Klik pada peta untuk menambahkan titik jalur kabel, atau klik node untuk menyambungkan ke node tersebut.</p>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Node asal<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="from_node_id" id="cable-from-node"><option value="">(Bebas)</option></select></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Node tujuan<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="to_node_id" id="cable-to-node"><option value="">(Bebas)</option></select></label>
                             </div>
-                            <div class="topo-row">
-                                <label>Port asal<select name="from_port_id" id="cable-from-port"></select></label>
-                                <label>Port tujuan<select name="to_port_id" id="cable-to-port"></select></label>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Port asal<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="from_port_id" id="cable-from-port"></select></label>
+                                <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Port tujuan<select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="to_port_id" id="cable-to-port"></select></label>
                             </div>
-                            <div class="topo-row">
-                                <button type="button" class="topo-link-button" id="cable-waypoint-undo">Hapus titik terakhir</button>
-                                <button type="button" class="topo-link-button" id="cable-waypoint-clear">Kosongkan</button>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" id="cable-waypoint-undo">Hapus titik terakhir</button>
+                                <button type="button" class="inline-flex min-h-[44px] items-center text-[11px] font-medium text-[#026FAF] hover:underline" id="cable-waypoint-clear">Kosongkan</button>
                             </div>
-                            <label>Waypoint (JSON [[lat,lng],...])
-                                <textarea name="path_coordinates" id="cable-path" rows="3" spellcheck="false"></textarea>
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Waypoint (JSON [[lat,lng],...])
+                                <textarea class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs tabular-nums text-slate-900 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="path_coordinates" id="cable-path" rows="3" spellcheck="false"></textarea>
                             </label>
 
-                            <h3 class="ont-subheading">3. Panjang Kabel (otomatis)</h3>
-                            <dl class="ont-dl">
+                            <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500">3. Panjang Kabel (otomatis)</h3>
+                            <dl class="mt-3 space-y-3 text-xs [&>div]:flex [&>div]:items-start [&>div]:justify-between [&>div]:gap-4 [&>div>dt]:shrink-0 [&>div>dt]:text-slate-500 [&>div>dd]:min-w-0 [&>div>dd]:break-all [&>div>dd]:text-right [&>div>dd]:font-mono [&>div>dd]:tabular-nums [&>div>dd]:text-slate-900">
                                 <div><dt>Perkiraan panjang dari peta</dt><dd data-field="cable-map-length">-</dd></div>
                             </dl>
-                            <p class="ont-muted">Tidak ada kolom isian panjang. Nilai dihitung dari skala peta dan disimpan otomatis.</p>
+                            <p class="mt-2 text-[11px] text-slate-400">Tidak ada kolom isian panjang. Nilai dihitung dari skala peta dan disimpan otomatis.</p>
 
-                            <label>Status
-                                <select name="status" id="cable-status">
+                            <label class="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Status
+                                <select class="mt-1 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none transition-colors duration-150 focus:border-[#026FAF]" name="status" id="cable-status">
                                     @foreach ($linkStatuses as $linkStatus)
                                         <option value="{{ $linkStatus }}">{{ $linkStatus }}</option>
                                     @endforeach
                                 </select>
                             </label>
 
-                            <button type="submit" class="customer-filter-button">Simpan Kabel</button>
+                            <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Simpan Kabel</button>
                         </form>
                     </section>
                 @endif
