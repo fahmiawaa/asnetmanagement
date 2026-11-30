@@ -1,16 +1,13 @@
 <x-guest-layout>
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+    <header class="login-heading">
+        <h1>Masuk ke ASNet Billing</h1>
+        <p>Kelola tagihan, pelanggan, dan jaringan WiFi RT/RW Net.</p>
+    </header>
 
-        <!-- Email Address -->
-        <div class="login-heading">
-            <p class="login-kicker">ASNET OPERATIONS</p>
-            <h2>Masuk ke ASNet Billing Management</h2>
-            <p>Kelola pelanggan, billing, dan jaringan dari satu workspace.</p>
-        </div>
+    <form method="POST" action="{{ route('login') }}" class="login-form">
+        @csrf
 
         <div class="login-field">
             <x-input-label for="email" :value="__('Email')" />
@@ -18,33 +15,25 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="mt-4 login-field">
+        <div class="login-field">
             <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
+            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4 login-remember">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        <label class="login-remember" for="remember_me">
+            <input id="remember_me" class="login-checkbox" type="checkbox" name="remember">
+            <span>{{ __('Remember me') }}</span>
+        </label>
 
         <div class="login-submit-row">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
+                <a class="login-forgot" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
 
-            <x-primary-button class="ms-3 login-submit">
+            <x-primary-button class="login-submit">
                 {{ __('Log in') }}
             </x-primary-button>
         </div>

@@ -7,7 +7,6 @@
         <link rel="icon" type="image/svg+xml" href="<?php echo e(asset('images/icons/asnet-mark.svg')); ?>">
         <title><?php echo e(config('app.name', 'ASNet Billing')); ?></title>
         <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css', 'resources/js/app.js']); ?>
-        <link rel="stylesheet" href="<?php echo e(asset('css/asnet-ui-reference.css?v=22')); ?>">
     </head>
     <body>
         <?php
@@ -113,6 +112,27 @@
                             <img src="<?php echo e(asset('images/icons/logout.svg?v=2')); ?>" alt=""><span>Keluar</span>
                         </button>
                     </form>
+                </nav>
+            <?php else: ?>
+                <nav class="admin-bottom-nav" aria-label="Navigasi utama">
+                    <a href="<?php echo e(route('dashboard')); ?>" class="<?php echo e(request()->routeIs('dashboard') ? 'is-active' : ''); ?>">
+                        <img src="<?php echo e(asset('images/icons/dashboard.svg')); ?>" alt=""><span>Ringkasan</span>
+                    </a>
+                    <a href="<?php echo e(route('customers.index')); ?>" class="<?php echo e(request()->routeIs('customers.*') ? 'is-active' : ''); ?>">
+                        <img src="<?php echo e(asset('images/icons/customers.svg')); ?>" alt=""><span>Pelanggan</span>
+                    </a>
+                    <?php if(in_array(Auth::user()->role, ['owner', 'admin'], true)): ?>
+                        <a href="<?php echo e(route('invoices.index')); ?>" class="<?php echo e(request()->routeIs('invoices.*') ? 'is-active' : ''); ?>">
+                            <img src="<?php echo e(asset('images/icons/invoice.svg')); ?>" alt=""><span>Tagihan</span>
+                        </a>
+                    <?php else: ?>
+                        <a href="<?php echo e(route('optical-alerts.index')); ?>" class="<?php echo e(request()->routeIs('optical-alerts.*') ? 'is-active' : ''); ?>">
+                            <img src="<?php echo e(asset('images/icons/alert.svg')); ?>" alt=""><span>Gangguan</span>
+                        </a>
+                    <?php endif; ?>
+                    <a href="<?php echo e(route('profile.edit')); ?>" class="<?php echo e(request()->routeIs('profile.*') ? 'is-active' : ''); ?>">
+                        <img src="<?php echo e(asset('images/icons/settings.svg')); ?>" alt=""><span>Pengaturan</span>
+                    </a>
                 </nav>
             <?php endif; ?>
 
@@ -284,4 +304,4 @@
         </script>
     </body>
 </html>
-<?php /**PATH D:\laragon\www\asnet-wifi-management\resources\views/layouts/app.blade.php ENDPATH**/ ?>
+<?php /**PATH D:\laragon\www\asnetmanagement-main\resources\views/layouts/app.blade.php ENDPATH**/ ?>

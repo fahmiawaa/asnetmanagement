@@ -115,9 +115,6 @@
             <a href="<?php echo e(route('profile.edit')); ?>" class="sidebar-icon-button" title="Pengaturan profil" aria-label="Pengaturan profil">
                 <img src="<?php echo e(asset('images/icons/settings.svg')); ?>" alt="">
             </a>
-            <a href="#" class="sidebar-icon-button" title="Bantuan" aria-label="Bantuan">
-                <img src="<?php echo e(asset('images/icons/help.svg')); ?>" alt="">
-            </a>
             <form method="POST" action="<?php echo e(route('logout')); ?>">
                 <?php echo csrf_field(); ?>
                 <button type="submit" class="sidebar-icon-button" title="Keluar" aria-label="Keluar">
@@ -127,4 +124,4 @@
         </div>
     </div>
 </aside>
-<?php /**PATH D:\laragon\www\asnet-wifi-management\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>
+<?php /**PATH D:\laragon\www\asnetmanagement-main\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>

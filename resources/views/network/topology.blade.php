@@ -343,7 +343,7 @@
             };
             const TYPE_LABEL = { server: 'Server', mikrotik: 'MikroTik', olt: 'OLT', pon_port: 'PON Port', odc: 'ODC', odp: 'ODP', ont: 'ONT' };
             const CABLE_TYPE_LABEL = @json($cableTypes);
-            const TYPE_COLOR = { server: '#1e40af', mikrotik: '#7c3aed', olt: '#0d9488', pon_port: '#0284c7', odc: '#b45309', odp: '#c2410c', ont: '#2563eb' };
+            const TYPE_COLOR = { server: '#1e40af', mikrotik: '#7c3aed', olt: '#0d9488', pon_port: '#026faf', odc: '#b45309', odp: '#c2410c', ont: '#2563eb' };
             const QUALITY_COLOR = { good: '#16a34a', overload: '#2563eb', warning: '#d98916', critical: '#d45263', unknown: '#8a94a6' };
             const QUALITY_LABEL = { good: 'Baik', overload: 'Overload', warning: 'Warning', critical: 'Kritis', unknown: 'Unknown' };
             const STATUS_LABEL = { online: 'Online', warning: 'Warning', offline: 'Offline', unknown: 'Unknown', missing: 'Missing' };

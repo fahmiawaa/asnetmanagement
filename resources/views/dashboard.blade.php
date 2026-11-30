@@ -37,8 +37,8 @@
 
     <div class="dashboard-hero">
         <div>
-            <h2>Selamat Datang, {{ Auth::user()->name ?? 'Pemilik ASNet' }}</h2>
-            <p>Ringkasan operasional jaringan RT/RW Net Anda hari ini.</p>
+            <h1>Ringkasan Billing WiFi</h1>
+            <p>Pendapatan, status pelanggan, dan tagihan yang perlu ditindaklanjuti.</p>
         </div>
         <div class="dashboard-actions">
             <a href="{{ route('customers.create') }}" class="dashboard-action primary"><img src="{{ asset('images/icons/plus.svg') }}" alt=""> Pelanggan baru</a>
@@ -46,71 +46,99 @@
         </div>
     </div>
 
-    <section class="metric-grid" aria-label="Ringkasan operasional">
-        <article class="metric-card metric-blue">
-            <div class="metric-card-heading"><p>Pelanggan Aktif</p><div class="metric-icon"><img src="{{ asset('images/icons/customers.svg') }}" class="metric-icon-img" alt=""></div></div>
-            <strong>{{ number_format($stats['activeCustomers']) }}</strong><small>Total: {{ number_format($stats['totalCustomers']) }}</small>
-        </article>
-        <article class="metric-card metric-green">
-            <div class="metric-card-heading"><p>Pendapatan Bulan Ini</p><div class="metric-icon"><img src="{{ asset('images/icons/payment.svg') }}" class="metric-icon-img" alt=""></div></div>
-            <strong>Rp {{ number_format($currentRevenue, 0, ',', '.') }}</strong><small>Pembayaran terverifikasi</small>
-        </article>
-        <article class="metric-card metric-orange">
-            <div class="metric-card-heading"><p>Invoice Belum Dibayar</p><div class="metric-icon"><img src="{{ asset('images/icons/invoice.svg') }}" class="metric-icon-img" alt=""></div></div>
-            <strong>Rp {{ number_format((float) $stats['pendingPaymentAmount'], 0, ',', '.') }}</strong><small>{{ number_format($stats['unpaidInvoices'] + $stats['overdueInvoices']) }} invoice</small>
-        </article>
-        <article class="metric-card metric-red">
-            <div class="metric-card-heading"><p>Pelanggan Terisolir</p><div class="metric-icon"><img src="{{ asset('images/icons/isolation.svg') }}" class="metric-icon-img" alt=""></div></div>
-            <strong>{{ number_format($stats['isolatedCustomers']) }}</strong><small>Aksi diperlukan</small>
-        </article>
+    <section class="billing-summary" aria-label="Ringkasan billing WiFi">
+        <div class="billing-summary-revenue">
+            <span class="billing-summary-label">Pendapatan Bulan Ini</span>
+            <strong class="billing-summary-amount">Rp {{ number_format($currentRevenue, 0, ',', '.') }}</strong>
+            <span class="billing-summary-note">Pembayaran terverifikasi</span>
+        </div>
+        <div class="billing-summary-customers">
+            <span class="billing-summary-label">Status Pelanggan</span>
+            <div class="billing-count"><span>Aktif</span><strong>{{ number_format($stats['activeCustomers']) }}</strong></div>
+            <div class="billing-count is-isolated"><span>Terisolir</span><strong>{{ number_format($stats['isolatedCustomers']) }}</strong></div>
+            <div class="billing-count"><span>Total</span><strong>{{ number_format($stats['totalCustomers']) }}</strong></div>
+        </div>
+        <div class="billing-trend">
+            <span class="billing-summary-label">Pendapatan 7 bulan terakhir</span>
+            <svg viewBox="0 0 {{ $chartWidth }} {{ $chartHeight }}" preserveAspectRatio="none" role="img" aria-label="Grafik pendapatan terverifikasi tujuh bulan terakhir">
+                <polyline points="{{ $chartPoints }}" fill="none" style="stroke:var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="billing-trend-axis" aria-hidden="true">@foreach ($revenueByMonth as $month)<span>{{ $month['label'] }}</span>@endforeach</div>
+        </div>
     </section>
 
-    <div class="dashboard-content-grid">
-        <section class="dashboard-panel revenue-panel">
-            <div class="panel-heading"><div><h3>Pendapatan 7 Bulan Terakhir</h3></div></div>
-            <div class="revenue-chart-reference" aria-label="Grafik pendapatan">
-                <div class="chart-y-axis">
-                    <span>Rp {{ number_format($maxRevenue, 0, ',', '.') }}</span><span>Rp {{ number_format($maxRevenue * .75, 0, ',', '.') }}</span><span>Rp {{ number_format($maxRevenue * .50, 0, ',', '.') }}</span><span>Rp {{ number_format($maxRevenue * .25, 0, ',', '.') }}</span><span>Rupiah</span>
-                </div>
-                <div class="chart-plot">
-                    <svg viewBox="0 0 {{ $chartWidth }} {{ $chartHeight }}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafik pendapatan terverifikasi">
-                        <defs><linearGradient id="revenueFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5c8df5" stop-opacity=".48"/><stop offset="1" stop-color="#dce8ff" stop-opacity=".18"/></linearGradient></defs>
-                        @foreach ([15, 56, 97, 138, 179] as $lineY)<line x1="0" y1="{{ $lineY }}" x2="{{ $chartWidth }}" y2="{{ $lineY }}" stroke="#e4eaf2" stroke-width="1" vector-effect="non-scaling-stroke"/>@endforeach
-                        <polygon points="{{ $areaPoints }}" fill="url(#revenueFill)"/>
-                        <polyline points="{{ $chartPoints }}" fill="none" stroke="#2e67c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                        @foreach ($revenueByMonth->values() as $index => $month)
-                            @php $point = explode(',', explode(' ', $chartPoints)[$index]); @endphp
-                            <circle cx="{{ $point[0] }}" cy="{{ $point[1] }}" r="6" fill="#fff" stroke="#2e67c7" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <section class="dashboard-panel billing-overdue-panel" aria-labelledby="billing-overdue-heading">
+        <div class="panel-heading billing-overdue-heading">
+            <div>
+                <h2 id="billing-overdue-heading">Tagihan Jatuh Tempo</h2>
+                <p>{{ number_format($stats['overdueInvoices']) }} terlambat, {{ number_format($stats['unpaidInvoices']) }} belum bayar. Total Rp {{ number_format((float) $stats['pendingPaymentAmount'], 0, ',', '.') }}.</p>
+            </div>
+            <a href="{{ route('customers.index') }}">Lihat pelanggan</a>
+        </div>
+
+        <div class="billing-overdue-table-wrap table-scroll">
+            <table class="billing-overdue-table">
+                <thead><tr><th>Pelanggan</th><th>No. Invoice</th><th>Jatuh Tempo</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    @forelse ($priorityCustomers as $customer)
+                        @foreach ($customer->invoices as $invoice)
+                            <tr>
+                                <td><strong>{{ $customer->name }}</strong><small>{{ $customer->internetPackage->name ?? 'Paket belum ditentukan' }}</small></td>
+                                <td class="billing-due">{{ $invoice->invoice_number }}</td>
+                                <td class="billing-due">{{ optional($invoice->due_date)->translatedFormat('d M Y') }}</td>
+                                <td class="billing-amount">Rp {{ number_format((float) $invoice->total_amount, 0, ',', '.') }}</td>
+                                <td><span class="status-badge status-{{ $invoice->status }}">{{ $invoice->status === 'overdue' ? 'Terlambat' : 'Belum Bayar' }}</span></td>
+                                <td><a href="{{ route('customers.show', $customer) }}">Lihat pelanggan</a></td>
+                            </tr>
                         @endforeach
-                    </svg>
-                    <div class="chart-x-axis">@foreach ($revenueByMonth as $month)<span>{{ $month['label'] }}</span>@endforeach</div>
-                </div>
-            </div>
-        </section>
+                        @if ($customer->invoices->isEmpty())
+                            <tr><td colspan="6" class="empty-table">Tidak ada tagihan untuk {{ $customer->name }}.</td></tr>
+                        @endif
+                    @empty
+                        <tr><td colspan="6" class="empty-table">Tidak ada tagihan jatuh tempo saat ini.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
-        <section class="dashboard-panel activity-panel">
-            <div class="panel-heading"><div><h3>Aktivitas Terbaru</h3></div><a href="{{ route('payments.index') }}">Lihat Semua</a></div>
-            <div class="activity-list">
-                @forelse ($recentPayments as $payment)
-                    <div class="activity-item"><span class="activity-icon"><img src="{{ asset('images/icons/payment.svg') }}" alt=""></span><div><strong>Pembayaran Diterima</strong><span>{{ $payment->invoice->customer->name ?? '-' }} - Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</span><small>{{ optional($payment->verified_at)->diffForHumans() }}</small></div></div>
-                @empty
-                    <p class="empty-inline">Belum ada aktivitas pembayaran.</p>
-                @endforelse
-            </div>
-        </section>
-    </div>
+        <div class="billing-mobile-list">
+            @forelse ($priorityCustomers as $customer)
+                @foreach ($customer->invoices as $invoice)
+                    <article class="billing-mobile-card">
+                        <div class="billing-mobile-card-head">
+                            <strong>{{ $customer->name }}</strong>
+                            <span class="status-badge status-{{ $invoice->status }}">{{ $invoice->status === 'overdue' ? 'Terlambat' : 'Belum Bayar' }}</span>
+                        </div>
+                        <strong class="billing-amount">Rp {{ number_format((float) $invoice->total_amount, 0, ',', '.') }}</strong>
+                        <dl>
+                            <dt>Invoice</dt><dd class="billing-due">{{ $invoice->invoice_number }}</dd>
+                            <dt>Jatuh tempo</dt><dd class="billing-due">{{ optional($invoice->due_date)->translatedFormat('d M Y') }}</dd>
+                            <dt>Paket</dt><dd>{{ $customer->internetPackage->name ?? 'Belum ditentukan' }}</dd>
+                        </dl>
+                        <a href="{{ route('customers.show', $customer) }}">Lihat pelanggan</a>
+                    </article>
+                @endforeach
+                @if ($customer->invoices->isEmpty())
+                    <p class="empty-inline">Tidak ada tagihan untuk {{ $customer->name }}.</p>
+                @endif
+            @empty
+                <p class="empty-inline">Tidak ada tagihan jatuh tempo saat ini.</p>
+            @endforelse
+        </div>
+    </section>
 
-    <section class="dashboard-panel priority-panel">
-        <div class="panel-heading"><div><h3>Pelanggan Prioritas</h3></div></div>
-        <div class="table-scroll"><table class="priority-table">
-            <thead><tr><th>Nama Pelanggan</th><th>Status</th><th>Tagihan Tertunggak</th><th>Terakhir Online</th><th>Aksi</th></tr></thead>
-            <tbody>
-                @forelse ($priorityCustomers as $customer)
-                    <tr><td><strong>{{ $customer->name }}</strong></td><td><span class="status-badge status-{{ $customer->status }}">{{ ucfirst($customer->status) }}</span></td><td>Rp {{ number_format((float) $customer->invoices->sum('total_amount'), 0, ',', '.') }}</td><td>{{ optional($customer->updated_at)->diffForHumans() ?? '-' }}</td><td><a href="{{ route('customers.show', $customer) }}">Detail</a></td></tr>
-                @empty
-                    <tr><td colspan="5" class="empty-table">Tidak ada pelanggan prioritas saat ini.</td></tr>
-                @endforelse
-            </tbody>
-        </table></div>
+    <section class="billing-recent" aria-labelledby="billing-recent-heading">
+        <h2 id="billing-recent-heading">Pembayaran terverifikasi terbaru</h2>
+        <ul>
+            @forelse ($recentPayments as $payment)
+                <li>
+                    <span>{{ $payment->invoice->customer->name ?? '-' }}</span>
+                    <span class="billing-amount">Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</span>
+                    <time datetime="{{ optional($payment->verified_at)->toIso8601String() }}">{{ optional($payment->verified_at)->diffForHumans() }}</time>
+                </li>
+            @empty
+                <li>Belum ada pembayaran terverifikasi.</li>
+            @endforelse
+        </ul>
     </section>
 </x-app-layout>
