@@ -15,7 +15,7 @@
             </div>
             <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Terverifikasi</p>
-                <p class="mt-2 font-mono text-lg font-bold tabular-nums text-emerald-600">Rp {{ number_format((float) $paymentStats['verified'], 0, ',', '.') }}</p>
+                <p class="mt-2 font-mono text-lg font-bold tabular-nums text-emerald-700">Rp {{ number_format((float) $paymentStats['verified'], 0, ',', '.') }}</p>
             </div>
             <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ditolak</p>

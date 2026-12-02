@@ -82,7 +82,7 @@
                             </select>
 
                             @if ($mikrotikDevices->count() === 1)
-                                <p class="mt-1 text-[11px] text-emerald-600">
+                                <p class="mt-1 text-[11px] text-emerald-700">
                                     MikroTik dipilih otomatis karena hanya ada satu perangkat aktif.
                                 </p>
                             @elseif ($mikrotikDevices->isEmpty())

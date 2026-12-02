@@ -15,7 +15,7 @@
         </article>
         <article class="rounded-2xl border border-slate-200 bg-white p-5">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Lunas</p>
-            <p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-600">Rp {{ number_format((float) $invoiceStats['paid'], 0, ',', '.') }}</p>
+            <p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-700">Rp {{ number_format((float) $invoiceStats['paid'], 0, ',', '.') }}</p>
         </article>
         <article class="rounded-2xl border border-slate-200 bg-white p-5">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Belum Bayar</p>

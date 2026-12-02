@@ -22,7 +22,7 @@
                 <div class="max-w-md">
                     <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">NOC / Billing Console</p>
                     <h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight">Pantau jaringan dan pendapatan dalam satu layar.</h2>
-                    <p class="mt-4 text-sm leading-relaxed text-slate-400">Operasi WiFi, status pelanggan, dan tagihan hadir bersamaan untuk keputusan yang cepat.</p>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-600">Operasi WiFi, status pelanggan, dan tagihan hadir bersamaan untuk keputusan yang cepat.</p>
                 </div>
             </aside>
 
@@ -31,7 +31,7 @@
                     <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
                         {{ $slot }}
                     </div>
-                    <p class="mt-4 text-center text-[11px] text-slate-400">Secure operations workspace · ASNet</p>
+                    <p class="mt-4 text-center text-[11px] text-slate-600">Secure operations workspace · ASNet</p>
                 </div>
             </main>
         </div>

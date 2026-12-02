@@ -94,7 +94,7 @@
                 <h2 class="text-sm font-semibold text-slate-900">Ikhtisar Tagihan</h2>
                 <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Tagihan</p><p class="mt-2 font-mono text-base font-bold tabular-nums text-slate-900">Rp {{ number_format((float) $totalBilled, 0, ',', '.') }}</p></div>
-                    <div><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Dibayar</p><p class="mt-2 font-mono text-base font-bold tabular-nums text-emerald-600">Rp {{ number_format((float) $totalPaid, 0, ',', '.') }}</p></div>
+                    <div><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Dibayar</p><p class="mt-2 font-mono text-base font-bold tabular-nums text-emerald-700">Rp {{ number_format((float) $totalPaid, 0, ',', '.') }}</p></div>
                     <div><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Belum Dibayar</p><p class="mt-2 font-mono text-base font-bold tabular-nums text-red-600">Rp {{ number_format((float) $totalOutstanding, 0, ',', '.') }}</p></div>
                     <div><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jatuh Tempo Berikutnya</p><p class="mt-2 font-mono text-sm tabular-nums text-slate-900">{{ optional($nextInvoice?->due_date)->translatedFormat('d F Y') ?? '-' }}</p></div>
                 </div>

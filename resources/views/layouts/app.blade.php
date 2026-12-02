@@ -177,13 +177,13 @@
                         <span class="min-w-0 flex-1">
                             <strong class="block text-xs font-semibold text-slate-900">${escapeHtml(item.title)}</strong>
                             <span class="mt-1 block text-xs text-slate-600">${escapeHtml(item.message)}</span>
-                            <small class="mt-1 block text-[10px] text-slate-400">${escapeHtml(item.created_label || '')}</small>
+                            <small class="mt-1 block text-[10px] text-slate-600">${escapeHtml(item.created_label || '')}</small>
                         </span>
                     </a>`;
 
                 const render = (items, unreadCount) => {
                     if (!items.length) {
-                        list.innerHTML = '<p class="notification-empty px-4 py-6 text-center text-xs text-slate-400">Belum ada notifikasi.</p>';
+                        list.innerHTML = '<p class="notification-empty px-4 py-6 text-center text-xs text-slate-600">Belum ada notifikasi.</p>';
                     } else {
                         list.innerHTML = items.map(formatNotification).join('');
                     }
@@ -234,7 +234,7 @@
                         firstLoad = false;
                         render(items, Number(data.unread_count || 0));
                     } catch (error) {
-                        if (firstLoad) list.innerHTML = '<p class="notification-empty px-4 py-6 text-center text-xs text-slate-400">Notifikasi belum dapat dimuat.</p>';
+                        if (firstLoad) list.innerHTML = '<p class="notification-empty px-4 py-6 text-center text-xs text-slate-600">Notifikasi belum dapat dimuat.</p>';
                     }
                 };
 

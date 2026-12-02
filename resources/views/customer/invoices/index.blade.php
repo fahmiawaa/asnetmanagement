@@ -54,7 +54,7 @@
                                                         Detail
                                                     </a>
                                                     @if (in_array($invoice->status, ['unpaid', 'overdue'], true))
-                                                        <a href="{{ route('customer.payments.create', ['invoice_id' => $invoice->id]) }}" class="inline-flex min-h-[44px] items-center text-xs font-medium text-emerald-600 hover:underline">
+                                                        <a href="{{ route('customer.payments.create', ['invoice_id' => $invoice->id]) }}" class="inline-flex min-h-[44px] items-center text-xs font-medium text-emerald-700 hover:underline">
                                                             Bayar
                                                         </a>
                                                     @endif

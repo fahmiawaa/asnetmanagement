@@ -16,7 +16,7 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Server Terdaftar</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $servers->count() }}</p></div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Server Aktif</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $servers->where('is_active', true)->count() }}</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total ONT Tersinkron</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-600">{{ $ontTotal }}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total ONT Tersinkron</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-700">{{ $ontTotal }}</p></div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Koneksi Gagal</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-red-600">{{ $servers->where('connection_status', 'failed')->count() }}</p></div>
         </div>
 

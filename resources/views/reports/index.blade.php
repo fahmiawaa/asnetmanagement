@@ -46,7 +46,7 @@
                     </div>
                     <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Invoice Paid</p>
-                        <p class="mt-2 font-mono text-2xl font-bold tabular-nums text-emerald-600">{{ $summary['paidInvoices'] }}</p>
+                        <p class="mt-2 font-mono text-2xl font-bold tabular-nums text-emerald-700">{{ $summary['paidInvoices'] }}</p>
                     </div>
                     <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Invoice Unpaid</p>
@@ -65,7 +65,7 @@
                 <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jumlah Payment Terverifikasi</p>
-                        <p class="mt-2 font-mono text-2xl font-bold tabular-nums text-emerald-600">{{ $summary['verifiedPayments'] }}</p>
+                        <p class="mt-2 font-mono text-2xl font-bold tabular-nums text-emerald-700">{{ $summary['verifiedPayments'] }}</p>
                     </div>
                     <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4">
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Pembayaran Terverifikasi</p>

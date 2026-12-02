@@ -70,7 +70,7 @@
                                     <td class="whitespace-nowrap px-4 py-2.5"><span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold text-white {{ $ont->connection_status === 'online' ? 'bg-emerald-600' : ($ont->connection_status === 'warning' ? 'bg-amber-600' : 'bg-red-600') }}">{{ $statusLabels[$ont->connection_status] ?? $ont->connection_status }}</span></td>
                                     <td class="whitespace-nowrap px-4 py-2.5">
                                         @if ($ont->rx_power_dbm !== null)
-                                            <p class="font-mono text-xs font-semibold tabular-nums {{ $ont->rx_power_quality === 'good' ? 'text-emerald-600' : ($ont->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ont->rx_power_dbm, 2) }} dBm</p>
+                                            <p class="font-mono text-xs font-semibold tabular-nums {{ $ont->rx_power_quality === 'good' ? 'text-emerald-700' : ($ont->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ont->rx_power_dbm, 2) }} dBm</p>
                                             <p class="mt-0.5 text-[11px] text-slate-400">{{ $qualityLabels[$ont->rx_power_quality] ?? $ont->rx_power_quality }}</p>
                                         @else
                                             <span class="text-xs text-slate-400">Tidak valid</span>

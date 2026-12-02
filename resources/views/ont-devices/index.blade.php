@@ -30,7 +30,7 @@
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total ONT</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-slate-900">{{ $stats['total'] }}</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Online</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-600">{{ $stats['online'] }}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Online</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-emerald-700">{{ $stats['online'] }}</p></div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Warning</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-amber-600">{{ $stats['warning'] }}</p></div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Offline</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-red-600">{{ $stats['offline'] }}</p></div>
             <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">RX Kritis</p><p class="mt-2 font-mono text-xl font-bold tabular-nums text-red-600">{{ $stats['critical'] }}</p></div>
@@ -110,7 +110,7 @@
                                     <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ strtoupper($ont->pon_mode) }}</td>
                                     <td class="whitespace-nowrap px-4 py-2.5">
                                         @if ($ont->rx_power_dbm !== null)
-                                            <p class="font-mono text-xs font-semibold tabular-nums {{ $ont->rx_power_quality === 'good' ? 'text-emerald-600' : ($ont->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ont->rx_power_dbm, 2) }} dBm</p>
+                                            <p class="font-mono text-xs font-semibold tabular-nums {{ $ont->rx_power_quality === 'good' ? 'text-emerald-700' : ($ont->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ont->rx_power_dbm, 2) }} dBm</p>
                                             <p class="mt-0.5 text-[11px] text-slate-400">{{ $qualityLabels[$ont->rx_power_quality] ?? $ont->rx_power_quality }}</p>
                                         @else
                                             <span class="text-xs text-slate-400">Tidak valid</span>

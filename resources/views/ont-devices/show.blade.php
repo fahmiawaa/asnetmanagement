@@ -86,7 +86,7 @@
                         <dt>RX Power</dt>
                         <dd>
                             @if ($ontDevice->rx_power_dbm !== null)
-                                <span class="font-mono text-sm font-bold tabular-nums {{ $ontDevice->rx_power_quality === 'good' ? 'text-emerald-600' : ($ontDevice->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ontDevice->rx_power_dbm, 2) }} dBm</span>
+                                <span class="font-mono text-sm font-bold tabular-nums {{ $ontDevice->rx_power_quality === 'good' ? 'text-emerald-700' : ($ontDevice->rx_power_quality === 'warning' ? 'text-amber-600' : 'text-red-600') }}">{{ number_format((float) $ontDevice->rx_power_dbm, 2) }} dBm</span>
                                 <small class="mt-1 block text-[11px] text-slate-400">{{ $qualityLabels[$ontDevice->rx_power_quality] ?? $ontDevice->rx_power_quality }}</small>
                             @else
                                 <span class="text-xs text-slate-400">Tidak valid / tidak tersedia</span>

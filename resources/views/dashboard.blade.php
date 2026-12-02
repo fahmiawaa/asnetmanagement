@@ -67,7 +67,7 @@
                 <div class="flex h-40 items-end gap-1.5 sm:gap-2.5" role="img" aria-label="Tren pendapatan bulanan">
                     @foreach ($revenueByMonth as $month)
                         @php $barHeight = max(3, (float) $month['amount'] / max((float) $maxRevenue, 1) * 100); @endphp
-                        <button type="button" class="group relative flex h-full min-h-[44px] flex-1 flex-col justify-end rounded-t-md focus:outline-none" @mouseenter="active = {{ $loop->index }}" @mouseleave="active = null" @focus="active = {{ $loop->index }}" @blur="active = null" @click="active = active === {{ $loop->index }} ? null : {{ $loop->index }}" :aria-expanded="active === {{ $loop->index }} ? 'true' : 'false'" aria-label="{{ $month['label'] }}: Rp {{ number_format((float) $month['amount'], 0, ',', '.') }}">
+                        <button type="button" class="group relative flex h-full min-h-[44px] flex-1 flex-col justify-end rounded-t-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#026FAF]" @mouseenter="active = {{ $loop->index }}" @mouseleave="active = null" @focus="active = {{ $loop->index }}" @blur="active = null" @click="active = active === {{ $loop->index }} ? null : {{ $loop->index }}" :aria-expanded="active === {{ $loop->index }} ? 'true' : 'false'" aria-label="{{ $month['label'] }}: Rp {{ number_format((float) $month['amount'], 0, ',', '.') }}">
                             <span class="relative block w-full rounded-t-md bg-sky-500/80 transition-colors duration-150 group-hover:bg-sky-400" style="height: {{ $barHeight }}%">
                                 <span x-show="active === {{ $loop->index }}" style="display: none;" class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-[10px] tabular-nums text-white">{{ $month['label'] }}: Rp {{ number_format((float) $month['amount'], 0, ',', '.') }}</span>
                             </span>
@@ -104,7 +104,7 @@
             <div class="mt-6 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5 sm:grid-cols-3">
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Aktif</p>
-                    <p class="mt-1 font-mono text-lg font-bold tabular-nums text-emerald-600">{{ number_format($stats['activeCustomers']) }}</p>
+                    <p class="mt-1 font-mono text-lg font-bold tabular-nums text-emerald-700">{{ number_format($stats['activeCustomers']) }}</p>
                 </div>
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Terisolir</p>
@@ -200,7 +200,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex items-start justify-between gap-3">
                                 <p class="truncate text-xs font-medium text-slate-900">{{ $payment->invoice->customer->name ?? '-' }}</p>
-                                <span class="shrink-0 font-mono text-xs font-semibold tabular-nums text-emerald-600">+Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</span>
+                                <span class="shrink-0 font-mono text-xs font-semibold tabular-nums text-emerald-700">+Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</span>
                             </div>
                             <p class="mt-1 truncate text-[11px] text-slate-400">
                                 {{ $payment->method ?? '-' }} ·
