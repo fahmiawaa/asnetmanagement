@@ -47,12 +47,12 @@
         <section class="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 class="text-sm font-semibold text-slate-900">Data Pelanggan</h2>
             <dl class="mt-4 space-y-3 text-xs">
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Kode Pelanggan</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer->customer_code ?? '-' }}</dd></div>
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Nama</dt><dd class="text-right font-medium text-slate-900">{{ $invoice->customer->name ?? '-' }}</dd></div>
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Nomor WhatsApp</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer->whatsapp_number ?? '-' }}</dd></div>
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Paket Internet</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer->internetPackage->name ?? '-' }}</dd></div>
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">IP Address</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer->pppoeAccount->remote_address ?? '-' }}</dd></div>
-                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Kecepatan</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer->internetPackage->download_speed ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Kode Pelanggan</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer?->customer_code ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Nama</dt><dd class="text-right font-medium text-slate-900">{{ $invoice->customer?->name ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Nomor WhatsApp</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer?->whatsapp_number ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Paket Internet</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer?->internetPackage?->name ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">IP Address</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer?->pppoeAccount?->remote_address ?? '-' }}</dd></div>
+                <div class="flex items-start justify-between gap-4"><dt class="text-slate-500">Kecepatan</dt><dd class="text-right font-mono tabular-nums text-slate-900">{{ $invoice->customer?->internetPackage?->download_speed ?? '-' }}</dd></div>
             </dl>
         </section>
     </div>
@@ -87,7 +87,7 @@
                                 <td class="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs font-semibold tabular-nums text-slate-900">Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</td>
                                 <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $payment->method }}</td>
                                 <td class="whitespace-nowrap px-4 py-2.5"><span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold text-white {{ $payment->status === 'verified' ? 'bg-emerald-600' : 'bg-amber-600' }}">{{ ucfirst($payment->status) }}</span></td>
-                                <td class="px-4 py-2.5 text-slate-600">{{ $payment->verifier->name ?? '-' }}</td>
+                                <td class="px-4 py-2.5 text-slate-600">{{ $payment->verifier?->name ?? '-' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -7,6 +7,7 @@
 @endphp
 
 <aside
+    id="app-sidebar"
     class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-slate-800/80 bg-[#090D16] text-slate-300 transition-transform duration-150 ease-out lg:translate-x-0"
     :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
     aria-label="Navigasi utama"
@@ -19,10 +20,19 @@
                 <small class="mt-0.5 block text-[10px] font-medium uppercase tracking-wider text-slate-500">Billing Console</small>
             </span>
         </a>
-        <button type="button" class="grid min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition-colors duration-150 hover:bg-slate-800 lg:hidden" @click="sidebarOpen = false" aria-label="Tutup navigasi">
+        <button type="button" class="grid min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition-colors duration-150 hover:bg-slate-800 lg:hidden" @click="sidebarOpen = false; $nextTick(() => $refs.menuTrigger?.focus())" x-ref="closeSidebar" aria-label="Tutup navigasi">
             <img src="{{ asset('images/icons/close.svg') }}" class="h-5 w-5 brightness-0 invert" alt="">
         </button>
     </div>
+
+    @if (Auth::user()->role !== 'pelanggan')
+        <div class="shrink-0 border-b border-slate-800/80 px-3 py-3">
+            <form class="flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 bg-white/5 px-3 transition-colors duration-150 focus-within:border-sky-500/40 focus-within:bg-white/10" method="GET" action="{{ route('customers.index') }}">
+                <img src="{{ asset('images/icons/search.svg') }}" class="h-4 w-4 shrink-0 brightness-0 invert opacity-50" alt="">
+                <input type="search" name="q" placeholder="Cari pelanggan..." aria-label="Cari pelanggan" class="h-11 min-w-0 flex-1 border-0 bg-transparent p-0 text-xs text-slate-100 outline-none placeholder:text-slate-500 focus:border-0 focus:ring-0">
+            </form>
+        </div>
+    @endif
 
     <div class="min-h-0 flex-1 overflow-y-auto px-3 py-5">
         @if (Auth::user()->role === 'pelanggan')
@@ -144,6 +154,37 @@
                     <small class="mt-1 block truncate text-[11px] text-slate-400">{{ Auth::user()->role === 'pelanggan' ? 'Pelanggan' : ucfirst(Auth::user()->role ?? 'Administrator') }}</small>
                 </span>
             </div>
+
+            @if (in_array(Auth::user()->role, ['owner', 'admin'], true))
+                <a href="{{ route('invoices.create') }}" class="mt-3 flex min-h-[44px] items-center justify-center rounded-lg bg-[#026FAF] px-3 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Buat invoice</a>
+            @endif
+
+            <div class="relative mt-2 w-full" data-notification-center>
+                <button type="button" class="relative flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 pr-9 text-[11px] font-medium text-slate-300 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400" data-notification-toggle aria-label="Buka notifikasi" aria-expanded="false">
+                    <img src="{{ asset('images/icons/notification.svg') }}" class="h-4 w-4 shrink-0 brightness-0 invert opacity-70" alt="">
+                    <span class="flex-1 text-left">Notifikasi</span>
+                    @if ($unreadNotificationCount > 0)
+                        <span data-notification-badge class="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-red-500 px-1 text-[9px] font-semibold leading-none text-white">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                    @endif
+                </button>
+                <section class="absolute bottom-full left-0 z-[60] mb-2 w-[min(20rem,calc(100vw_-_2rem))] overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900" data-notification-popover hidden aria-label="Notifikasi">
+                    <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-4 py-3">
+                        <div class="min-w-0">
+                            <strong class="block text-sm font-semibold text-slate-900">Notifikasi</strong>
+                            <small class="mt-1 block text-[11px] text-slate-400" data-notification-summary>Memuat notifikasi...</small>
+                        </div>
+                        <button type="button" class="min-h-[44px] px-1 text-[11px] font-semibold text-[#026FAF] hover:underline" data-notification-mark-all> Tandai semua dibaca </button>
+                    </div>
+                    <div class="max-h-80 overflow-auto" data-notification-list>
+                        <p class="notification-empty px-4 py-6 text-center text-xs text-slate-400">Memuat notifikasi...</p>
+                    </div>
+                    <button type="button" class="flex min-h-[44px] w-full items-center justify-center gap-2 border-t border-slate-200 px-4 text-xs font-medium text-[#026FAF] transition-colors duration-150 hover:bg-slate-50" data-notification-browser>
+                        <img src="{{ asset('images/icons/notification.svg') }}" class="h-4 w-4" alt="">
+                        <span>Aktifkan notifikasi browser</span>
+                    </button>
+                </section>
+            </div>
+
             <div class="mt-2 flex items-center gap-2 border-t border-slate-800 pt-2">
                 <a href="{{ route('profile.edit') }}" class="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg px-2 text-[11px] font-medium text-slate-300 transition-colors duration-150 hover:bg-white/5 hover:text-white">
                     <img src="{{ asset('images/icons/settings.svg') }}" class="h-4 w-4 brightness-0 invert opacity-70" alt=""> Profil

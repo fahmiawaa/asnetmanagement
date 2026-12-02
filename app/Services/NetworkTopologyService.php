@@ -16,18 +16,18 @@ class NetworkTopologyService
 {
     /**
      * Relasi child => daftar tipe parent yang diperbolehkan.
-     * Aturan longgar: semua tipe boleh menjadi parent untuk tipe lain.
+     * Matriks ketat mengikuti hierarki topologi PON; `server` adalah akar tanpa parent.
      *
      * @var array<string, array<int, string>>
      */
     public const ALLOWED_PARENTS = [
-        'server' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'mikrotik' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'olt' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'pon_port' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'odc' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'odp' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
-        'ont' => ['server', 'mikrotik', 'olt', 'pon_port', 'odc', 'odp', 'ont'],
+        'server' => [],
+        'mikrotik' => ['server'],
+        'olt' => ['server', 'mikrotik'],
+        'pon_port' => ['olt'],
+        'odc' => ['pon_port'],
+        'odp' => ['odc', 'odp'],
+        'ont' => ['odp'],
     ];
 
     private const QUALITY_SEVERITY = [
@@ -243,12 +243,6 @@ class NetworkTopologyService
             $fromId = $data['from_node_id'] ?? null;
             $toId = $data['to_node_id'] ?? null;
 
-            if ($fromId !== null && $toId !== null && (int) $fromId === (int) $toId) {
-                throw ValidationException::withMessages([
-                    'from_node_id' => 'Node sumber dan tujuan tidak boleh sama.',
-                ]);
-            }
-
             $from = $fromId !== null
                 ? NetworkNode::query()->lockForUpdate()->find($fromId)
                 : null;
@@ -268,6 +262,18 @@ class NetworkTopologyService
                 ]);
             }
 
+            if ($to !== null && $to->parent_id !== null) {
+                throw ValidationException::withMessages([
+                    'to_node_id' => 'Node tujuan sudah memiliki parent.',
+                ]);
+            }
+
+            if ($fromId !== null && $toId !== null && (int) $fromId === (int) $toId) {
+                throw ValidationException::withMessages([
+                    'from_node_id' => 'Node sumber dan tujuan tidak boleh sama.',
+                ]);
+            }
+
             if ($from !== null && $to !== null) {
                 $this->assertParentAllowed($to->type, $from, $to);
             }
@@ -282,7 +288,9 @@ class NetworkTopologyService
                 'to_node_id' => $to?->id,
                 'to_port_id' => $data['to_port_id'] ?? null,
                 'path_coordinates' => $waypoints,
-                'cable_length_m' => $this->measureCable($from, $to, $waypoints),
+                'cable_length_m' => isset($data['cable_length_m']) && $data['cable_length_m'] !== null
+                    ? (float) $data['cable_length_m']
+                    : $this->measureCable($from, $to, $waypoints),
                 'measured_attenuation_db' => $data['measured_attenuation_db'] ?? null,
                 'calculated_attenuation_db' => $data['calculated_attenuation_db'] ?? null,
                 'status' => $data['status'] ?? 'unknown',
@@ -327,11 +335,13 @@ class NetworkTopologyService
                 $link->path_coordinates = $this->normalizePath($data['path_coordinates']);
             }
 
-            $link->cable_length_m = $this->measureCable(
-                $link->fromNode,
-                $link->toNode,
-                $link->path_coordinates,
-            );
+            $link->cable_length_m = isset($data['cable_length_m']) && $data['cable_length_m'] !== null
+                ? (float) $data['cable_length_m']
+                : $this->measureCable(
+                    $link->fromNode,
+                    $link->toNode,
+                    $link->path_coordinates,
+                );
 
             $link->save();
 

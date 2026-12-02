@@ -58,7 +58,7 @@ class DashboardController extends Controller
                 ->sum('total_amount'),
         ];
 
-        $revenueByMonth = collect(range(5, 0))
+        $revenueByMonth = collect(range(5, 1))
             ->map(function (int $monthsAgo): array {
                 $month = now()->subMonths($monthsAgo);
 
@@ -96,6 +96,7 @@ class DashboardController extends Controller
         $priorityCustomers = Customer::query()
             ->with([
                 'internetPackage',
+                'pppoeAccount',
                 'invoices' => fn ($query) => $query->whereIn('status', ['unpaid', 'overdue']),
             ])
             ->whereIn('status', ['overdue', 'isolated'])

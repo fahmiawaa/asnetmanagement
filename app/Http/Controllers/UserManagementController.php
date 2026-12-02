@@ -129,7 +129,7 @@ class UserManagementController extends Controller
             'email' => strtolower($validated['email']),
             'role' => $newRole,
             'customer_id' => $validated['customer_id'] ?? null,
-            'active' => $validated['active'] ?? true,
+            'active' => $validated['active'] ?? $user->active,
             ...(! empty($validated['password'])
                 ? ['password' => Hash::make($validated['password'])]
                 : []),
@@ -190,7 +190,7 @@ class UserManagementController extends Controller
                 Rule::requiredIf(fn () => $request->input('role') === 'pelanggan'),
                 'nullable',
                 'integer',
-                Rule::exists('customers', 'id'),
+                Rule::exists('customers', 'id')->whereNull('deleted_at'),
                 Rule::unique('users', 'customer_id')->ignore($user?->id),
             ],
             'active' => 'nullable|boolean',

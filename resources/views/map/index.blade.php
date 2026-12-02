@@ -21,16 +21,6 @@
                     <img src="{{ asset('images/icons/search.svg') }}" class="h-4 w-4 shrink-0 opacity-60" alt="">
                     <input type="search" name="q" value="{{ $search }}" placeholder="Cari Pelanggan..." aria-label="Cari pelanggan" class="h-11 min-w-0 flex-1 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400">
                 </label>
-                <select aria-label="Tipe pelanggan" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
-                    <option>Tipe Pelanggan</option>
-                    <option>Semua Pelanggan</option>
-                </select>
-                <select aria-label="Status tagihan" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
-                    <option>Status Tagihan</option>
-                    <option>Aktif</option>
-                    <option>Menunggak</option>
-                    <option>Terisolir</option>
-                </select>
                 <select name="area" aria-label="Alamat" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700">
                     <option value="">Semua Alamat</option>
                     @foreach ($areaOptions as $areaOption)

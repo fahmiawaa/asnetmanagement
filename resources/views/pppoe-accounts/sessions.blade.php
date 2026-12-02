@@ -27,7 +27,7 @@
                             <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">ID Pemanggil</th>
                             <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Profil</th>
                             <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Sinkron Terakhir</th>
-                            <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500">Aksi</th>
+                            <th scope="col" class="whitespace-nowrap px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500">Sinkron Terakhir</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -41,10 +41,9 @@
                                 <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $session['caller-id'] ?? '-' }}</td>
                                 <td class="whitespace-nowrap px-4 py-2.5 text-xs text-slate-600">{{ $session['profile'] ?? $session['service'] ?? '-' }}</td>
                                 <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-500">{{ optional($session['last-synced-at'] ?? null)->format('d/m/Y H:i:s') ?? '-' }}</td>
-                                <td class="whitespace-nowrap px-4 py-2.5 text-right"><button type="button" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 px-2 text-[11px] font-medium text-slate-400" disabled>Putuskan</button></td>
                             </tr>
                         @empty
-                            <tr><td colspan="9" class="px-4 py-6 text-center text-xs text-slate-400">{{ $deviceId ? 'Tidak ada sesi PPPoE aktif pada perangkat ini.' : 'Belum ada snapshot sesi aktif. Jalankan sinkronisasi MikroTik.' }}</td></tr>
+                            <tr><td colspan="8" class="px-4 py-6 text-center text-xs text-slate-400">{{ $deviceId ? 'Tidak ada sesi PPPoE aktif pada perangkat ini.' : 'Belum ada snapshot sesi aktif. Jalankan sinkronisasi MikroTik.' }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>

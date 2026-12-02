@@ -57,7 +57,7 @@
                                             <pre class="mt-2 max-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[10px] tabular-nums text-slate-700">{{ json_encode($log->metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
                                         </details>
                                     @else
-                                        <span class="inline-flex min-h-[44px] items-center text-[11px] text-slate-400">◉ Lihat Detail</span>
+                                        <span class="inline-flex min-h-[44px] items-center text-[11px] text-slate-400">—</span>
                                     @endif
                                 </td>
                             </tr>

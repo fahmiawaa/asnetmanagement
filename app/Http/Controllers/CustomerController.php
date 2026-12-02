@@ -355,6 +355,7 @@ class CustomerController extends Controller
                     ->where('is_present', true)
                     ->orWhere('id', $customer->pppoe_account_id);
             })
+            ->with('mikrotikDevice')
             ->orderBy('username')
             ->get();
 
@@ -396,7 +397,7 @@ class CustomerController extends Controller
             'notes' => 'nullable|string',
             'pppoe_account_id' => [
                 'nullable',
-                Rule::exists('pppoe_accounts', 'id'),
+                Rule::exists('pppoe_accounts', 'id')->whereNull('deleted_at'),
             ],
         ]);
 

@@ -110,26 +110,10 @@ class PaymentController extends Controller
             'amount' => 'required|numeric|gt:0',
             'method' => 'required|in:cash,bank_transfer,e_wallet,qris',
             'proof_path' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'notes' => 'nullable|string',
+            'notes' => 'nullable|string|max:2000',
         ]);
 
         $invoice = Invoice::findOrFail($validated['invoice_id']);
-
-        if (in_array($invoice->status, ['paid', 'cancelled'])) {
-            return back()
-                ->withErrors([
-                    'invoice_id' => 'Invoice ini sudah lunas atau dibatalkan.',
-                ])
-                ->withInput();
-        }
-
-        if ($invoice->payments()->where('status', 'pending')->exists()) {
-            return back()
-                ->withErrors([
-                    'invoice_id' => 'Invoice sudah memiliki pembayaran yang menunggu verifikasi.',
-                ])
-                ->withInput();
-        }
 
         if ($validated['method'] === 'qris') {
             $qrisImagePath = config('payments.qris.image_path');
@@ -159,25 +143,49 @@ class PaymentController extends Controller
             $validated['qris_expires_at'] = null;
         }
 
+        $proofPath = null;
+
         if ($request->hasFile('proof_path')) {
-            $validated['proof_path'] = $request
-                ->file('proof_path')
-                ->store('payment-proofs', 'private');
-        } else {
-            $validated['proof_path'] = null;
+            $proofPath = $request->file('proof_path')->store('payment-proofs', 'private');
         }
 
+        $validated['proof_path'] = $proofPath;
         $validated['status'] = 'pending';
         $validated['verified_by'] = null;
         $validated['verified_at'] = null;
 
-        $payment = Payment::create($validated);
+        try {
+            $payment = DB::transaction(function () use ($validated, $invoice) {
+                $lockedInvoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+
+                if (in_array($lockedInvoice->status, ['paid', 'cancelled'], true)) {
+                    throw ValidationException::withMessages([
+                        'invoice_id' => 'Invoice ini sudah lunas atau dibatalkan.',
+                    ]);
+                }
+
+                if ($lockedInvoice->payments()->where('status', 'pending')->exists()) {
+                    throw ValidationException::withMessages([
+                        'invoice_id' => 'Invoice sudah memiliki pembayaran yang menunggu verifikasi.',
+                    ]);
+                }
+
+                return Payment::create($validated);
+            });
+        } catch (\Throwable $exception) {
+            if ($proofPath) {
+                Storage::disk('private')->delete($proofPath);
+            }
+
+            throw $exception;
+        }
+
         $invoice->load('customer.user');
 
         $invoice->customer?->user?->notify(new AsnetNotification(
             'Pembayaran tercatat',
             "Pembayaran untuk {$invoice->invoice_number} menunggu verifikasi.",
-            route('payments.show', $payment),
+            route('customer.payments.show', $payment),
             'info'
         ));
 

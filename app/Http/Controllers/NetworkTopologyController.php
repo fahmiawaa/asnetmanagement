@@ -23,7 +23,7 @@ class NetworkTopologyController extends Controller
         $validated = $request->validate([
             'focus' => ['nullable', 'integer'],
         ]);
-        $canManage = Gate::allows('manage', NetworkNode::class);
+        $canManage = Gate::allows('manage');
 
         return view('network.topology', [
             'graph' => $topology->buildGraph(),
@@ -173,6 +173,7 @@ class NetworkTopologyController extends Controller
             'from_port_id' => ['nullable', 'integer', 'exists:network_ports,id'],
             'to_port_id' => ['nullable', 'integer', 'exists:network_ports,id'],
             'path_coordinates' => ['nullable', 'json'],
+            'cable_length_m' => ['nullable', 'numeric', 'min:0'],
             'measured_attenuation_db' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'calculated_attenuation_db' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'status' => ['sometimes', Rule::in(NetworkLink::STATUSES)],

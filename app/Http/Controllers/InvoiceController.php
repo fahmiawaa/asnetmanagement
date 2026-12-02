@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\Invoice;
 use App\Notifications\AsnetNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -29,7 +30,11 @@ class InvoiceController extends Controller
         $dueTo = $validated['due_to'] ?? '';
 
         $invoices = Invoice::query()
-            ->with('customer')
+            ->with([
+                'customer',
+                'customer.internetPackage',
+                'customer.pppoeAccount',
+            ])
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
                     $query
@@ -94,7 +99,7 @@ class InvoiceController extends Controller
             'period_end' => 'required|date|after_or_equal:period_start',
             'due_date' => 'required|date|after_or_equal:period_end',
             'total_amount' => 'required|numeric|min:0',
-            'notes' => 'nullable|string',
+            'notes' => 'nullable|string|max:2000',
         ]);
 
         $validated['invoice_number'] =
@@ -102,7 +107,7 @@ class InvoiceController extends Controller
 
         $validated['status'] = 'unpaid';
 
-        $invoice = Invoice::create($validated);
+        $invoice = Invoice::query()->create($validated);
         $invoice->load('customer.user');
 
         $invoice->customer?->user?->notify(new AsnetNotification(
@@ -125,7 +130,9 @@ class InvoiceController extends Controller
     public function show(Invoice $invoice)
     {
         $invoice->load([
+            'customer',
             'customer.internetPackage',
+            'customer.pppoeAccount',
             'payments.verifier',
         ]);
 
@@ -137,36 +144,40 @@ class InvoiceController extends Controller
      */
     public function edit(Invoice $invoice)
     {
+        $invoice->load(['customer']);
+
         return view('invoices.edit', compact('invoice'));
     }
 
     public function cancel(Invoice $invoice)
     {
-        if (in_array($invoice->status, ['paid', 'cancelled'])) {
+        $result = DB::transaction(function () use ($invoice) {
+            $lockedInvoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+
+            if (in_array($lockedInvoice->status, ['paid', 'cancelled'], true)) {
+                return 'paid';
+            }
+
+            if ($lockedInvoice->payments()->whereIn('status', ['pending', 'verified'])->exists()) {
+                return 'has_payment';
+            }
+
+            $lockedInvoice->update(['status' => 'cancelled']);
+
+            return 'cancelled';
+        });
+
+        if ($result === 'paid') {
             return redirect()
                 ->route('invoices.show', $invoice)
-                ->with(
-                    'error',
-                    'Invoice yang sudah paid atau cancelled tidak dapat dibatalkan.'
-                );
+                ->with('error', 'Invoice yang sudah paid atau cancelled tidak dapat dibatalkan.');
         }
 
-        $hasPayment = $invoice->payments()
-            ->whereIn('status', ['pending', 'verified'])
-            ->exists();
-
-        if ($hasPayment) {
+        if ($result === 'has_payment') {
             return redirect()
                 ->route('invoices.show', $invoice)
-                ->with(
-                    'error',
-                    'Invoice tidak dapat dibatalkan karena sudah memiliki pembayaran.'
-                );
+                ->with('error', 'Invoice tidak dapat dibatalkan karena sudah memiliki pembayaran.');
         }
-
-        $invoice->update([
-            'status' => 'cancelled',
-        ]);
 
         return redirect()
             ->route('invoices.show', $invoice)
@@ -192,7 +203,7 @@ class InvoiceController extends Controller
             'period_end' => 'required|date|after_or_equal:period_start',
             'due_date' => 'required|date|after_or_equal:period_end',
             'total_amount' => 'required|numeric|min:0',
-            'notes' => 'nullable|string',
+            'notes' => 'nullable|string|max:2000',
         ]);
 
         $invoice->update([

@@ -53,6 +53,7 @@ Route::middleware(['auth', 'verified', 'role:pelanggan'])
             ->name('payments.create');
 
         Route::post('/payments', [CustomerPortalController::class, 'storePayment'])
+            ->middleware('throttle:20,1')
             ->name('payments.store');
 
         Route::get('/payments/{payment}', [CustomerPortalController::class, 'payment'])
@@ -89,7 +90,7 @@ Route::post(
     '/invoices/{invoice}/cancel',
     [InvoiceController::class, 'cancel']
 )
-    ->middleware(['auth', 'verified', 'role:owner,admin'])
+    ->middleware(['auth', 'verified', 'role:owner,admin', 'throttle:30,1'])
     ->name('invoices.cancel');
 
 Route::resource('payments', PaymentController::class)
@@ -111,6 +112,7 @@ Route::post(
         'auth',
         'verified',
         'role:owner,admin',
+        'throttle:30,1',
     ])
     ->name('payments.reject');
 
@@ -122,6 +124,7 @@ Route::post(
         'auth',
         'verified',
         'role:owner,admin',
+        'throttle:30,1',
     ])
     ->name('payments.verify');
 
@@ -339,7 +342,7 @@ Route::middleware(['auth', 'verified', 'role:owner'])
         Route::get('/{user}/edit', [UserManagementController::class, 'edit'])->name('edit');
         Route::put('/{user}', [UserManagementController::class, 'update'])->name('update');
         Route::post('/{user}/toggle', [UserManagementController::class, 'toggle'])->name('toggle');
-    });
+    })->middleware('throttle:30,1');
 
 Route::middleware('auth')->group(function () {
     Route::get('/notifications/feed', [NotificationController::class, 'feed'])

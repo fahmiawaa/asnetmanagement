@@ -899,7 +899,7 @@
                 if (addNodeMode) {
                     $('create-lat').value = lat;
                     $('create-lng').value = lng;
-                    setHint('Koordinat diisi. Lengkapi detail node lalu klik "Tambah Node".');
+                    setHint('Koordinat diisi. Lengkapi detail node lalu klik tombol tambah.');
                     return;
                 }
                 if (cableMode) {

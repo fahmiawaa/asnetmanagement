@@ -133,6 +133,12 @@ class CustomerPortalController extends Controller
                     ->lockForUpdate()
                     ->findOrFail($validated['invoice_id']);
 
+                if (! in_array($invoice->status, ['unpaid', 'overdue'], true)) {
+                    throw ValidationException::withMessages([
+                        'invoice_id' => 'Invoice ini tidak dapat dibayar.',
+                    ]);
+                }
+
                 if ($invoice->payments()->where('status', 'pending')->exists()) {
                     throw ValidationException::withMessages([
                         'invoice_id' => 'Invoice ini sudah memiliki pembayaran yang menunggu verifikasi.',
@@ -231,6 +237,7 @@ class CustomerPortalController extends Controller
         $customer = Auth::user()->customer;
 
         abort_unless($customer, 403, 'Akun pelanggan belum terhubung ke data pelanggan.');
+        abort_unless($customer->status !== 'inactive', 403, 'Akun pelanggan tidak aktif.');
 
         return $customer;
     }

@@ -6,7 +6,7 @@
     <section class="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div class="border-b border-slate-200 px-5 py-4">
             <h2 class="font-mono text-sm font-semibold tabular-nums text-slate-900">Edit {{ $invoice->invoice_number }}</h2>
-            <p class="mt-1 text-[11px] text-slate-500">Pelanggan: {{ $invoice->customer->name ?? '-' }}</p>
+            <p class="mt-1 text-[11px] text-slate-500">Pelanggan: {{ $invoice->customer?->name ?? '-' }}</p>
             <p class="mt-1 text-[11px] text-slate-500">Status invoice: {{ $invoice->status }}</p>
         </div>
 

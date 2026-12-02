@@ -4,12 +4,29 @@ namespace App\Http\Controllers;
 
 use App\Models\IsolationLog;
 use App\Services\AuditLogService;
+use Illuminate\Support\Facades\DB;
 
 class IsolationApprovalController extends Controller
 {
     public function approve(IsolationLog $isolationLog, AuditLogService $auditLog)
     {
-        if ($isolationLog->approval_status !== 'pending') {
+        $processed = DB::transaction(function () use ($isolationLog) {
+            $locked = IsolationLog::query()->lockForUpdate()->findOrFail($isolationLog->id);
+
+            if ($locked->approval_status !== 'pending') {
+                return false;
+            }
+
+            $locked->update([
+                'approval_status' => 'approved',
+                'approved_by' => auth()->id(),
+                'approved_at' => now(),
+            ]);
+
+            return true;
+        });
+
+        if (! $processed) {
             return redirect()
                 ->route('isolation-logs.index')
                 ->with(
@@ -17,12 +34,6 @@ class IsolationApprovalController extends Controller
                     'Log isolir ini sudah diproses sebelumnya.'
                 );
         }
-
-        $isolationLog->update([
-            'approval_status' => 'approved',
-            'approved_by' => auth()->id(),
-            'approved_at' => now(),
-        ]);
 
         $auditLog->record(
             'isolation.approved',
@@ -40,7 +51,23 @@ class IsolationApprovalController extends Controller
 
     public function reject(IsolationLog $isolationLog, AuditLogService $auditLog)
     {
-        if ($isolationLog->approval_status !== 'pending') {
+        $processed = DB::transaction(function () use ($isolationLog) {
+            $locked = IsolationLog::query()->lockForUpdate()->findOrFail($isolationLog->id);
+
+            if ($locked->approval_status !== 'pending') {
+                return false;
+            }
+
+            $locked->update([
+                'approval_status' => 'rejected',
+                'approved_by' => auth()->id(),
+                'approved_at' => now(),
+            ]);
+
+            return true;
+        });
+
+        if (! $processed) {
             return redirect()
                 ->route('isolation-logs.index')
                 ->with(
@@ -48,12 +75,6 @@ class IsolationApprovalController extends Controller
                     'Log isolir ini sudah diproses sebelumnya.'
                 );
         }
-
-        $isolationLog->update([
-            'approval_status' => 'rejected',
-            'approved_by' => auth()->id(),
-            'approved_at' => now(),
-        ]);
 
         $auditLog->record(
             'isolation.rejected',

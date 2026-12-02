@@ -24,8 +24,15 @@ class MikrotikWebhookController extends Controller
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
+        $request->validate([
+            'device_id' => ['required_without:mikrotik_id', 'integer'],
+            'mikrotik_id' => ['required_without:device_id', 'integer'],
+            'event' => ['nullable', 'string', 'max:100'],
+            'monitoring' => ['nullable', 'string', 'max:100'],
+        ]);
+
         $deviceId = $request->input('device_id', $request->input('mikrotik_id'));
-        $device = MikrotikDevice::find($deviceId);
+        $device = MikrotikDevice::find((int) $deviceId);
 
         if (! $device) {
             return response()->json(['message' => 'Unknown MikroTik device'], 422);

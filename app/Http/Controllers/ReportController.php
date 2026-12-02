@@ -105,17 +105,28 @@ class ReportController extends Controller
 
             foreach ($invoices as $invoice) {
                 fputcsv($handle, [
-                    $invoice->invoice_number,
-                    $invoice->customer->name ?? '-',
-                    optional($invoice->due_date)->format('Y-m-d') ?? '-',
-                    $invoice->total_amount,
-                    $invoice->status,
+                    $this->sanitizeCsvCell($invoice->invoice_number),
+                    $this->sanitizeCsvCell($invoice->customer->name ?? '-'),
+                    $this->sanitizeCsvCell(optional($invoice->due_date)->format('Y-m-d') ?? '-'),
+                    $this->sanitizeCsvCell($invoice->total_amount),
+                    $this->sanitizeCsvCell($invoice->status),
                 ]);
             }
 
             fclose($handle);
         }, $fileName, [
-            'Content-Type' => 'text/csv',
+            'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    private function sanitizeCsvCell(mixed $value): string
+    {
+        $value = str_replace(["\r", "\n"], ' ', (string) $value);
+
+        if ($value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", ' '], true)) {
+            return "'".$value;
+        }
+
+        return $value;
     }
 }

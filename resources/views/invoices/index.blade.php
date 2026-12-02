@@ -43,7 +43,7 @@
             <label class="flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3">
                 <img src="{{ asset('images/icons/calendar.svg') }}" class="h-4 w-4 shrink-0 opacity-60" alt="">
                 <input type="date" name="due_from" value="{{ $dueFrom }}" aria-label="Jatuh tempo dari" class="h-11 w-28 min-w-0 bg-transparent font-mono text-[11px] tabular-nums text-slate-700 outline-none">
-                <span class="text-xs text-slate-400">–</span>
+                <span class="text-xs text-slate-400">sampai</span>
                 <input type="date" name="due_to" value="{{ $dueTo }}" aria-label="Jatuh tempo sampai" class="h-11 w-28 min-w-0 bg-transparent font-mono text-[11px] tabular-nums text-slate-700 outline-none">
             </label>
             <button type="submit" class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#026FAF] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#035C91]">Terapkan Filter</button>
@@ -67,14 +67,14 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($invoices as $invoice)
                         @php
-                            $statusLabel = match ($invoice->status) {
+                            $statusLabel = match ($invoice->status ?? '') {
                                 'paid' => 'Lunas',
                                 'unpaid' => 'Belum Bayar',
                                 'overdue' => 'Terlambat',
                                 'cancelled' => 'Dibatalkan',
-                                default => $invoice->status,
+                                default => $invoice->status ?? '-',
                             };
-                            $statusTone = match ($invoice->status) {
+                            $statusTone = match ($invoice->status ?? '') {
                                 'paid' => 'bg-emerald-600',
                                 'unpaid' => 'bg-amber-600',
                                 'overdue' => 'bg-red-600',
@@ -85,15 +85,15 @@
                             <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $invoice->invoice_number }}</td>
                             <td class="px-4 py-2.5">
                                 <div class="flex items-center gap-3">
-                                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700">{{ strtoupper(substr($invoice->customer->name ?? '-', 0, 1)) }}</span>
+                                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700">{{ strtoupper(substr($invoice->customer?->name ?? '-', 0, 1)) }}</span>
                                     <div class="min-w-0">
-                                        <a href="{{ route('invoices.show', $invoice) }}" class="block min-h-[44px] truncate text-xs font-semibold leading-[44px] text-slate-900 hover:text-[#026FAF]">{{ $invoice->customer->name ?? '-' }}</a>
-                                        <p class="mt-0.5 truncate text-[11px] text-slate-400">{{ $invoice->customer->internetPackage->name ?? 'Paket belum ditentukan' }} <span class="font-mono tabular-nums">IP {{ $invoice->customer->pppoeAccount->remote_address ?? '-' }}</span></p>
+                                        <a href="{{ route('invoices.show', $invoice) }}" class="block min-h-[44px] truncate text-xs font-semibold leading-[44px] text-slate-900 hover:text-[#026FAF]">{{ $invoice->customer?->name ?? '-' }}</a>
+                                        <p class="mt-0.5 truncate text-[11px] text-slate-400">{{ $invoice->customer?->internetPackage?->name ?? 'Paket belum ditentukan' }} <span class="font-mono tabular-nums">IP {{ $invoice->customer?->pppoeAccount?->remote_address ?? '-' }}</span></p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ optional($invoice->period_start)->format('M Y') }}</td>
-                            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ optional($invoice->due_date)->format('d/m/Y') }}</td>
+                            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $invoice->period_start?->format('M Y') }}</td>
+                            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-slate-600">{{ $invoice->due_date?->format('d/m/Y') }}</td>
                             <td class="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs font-semibold tabular-nums text-slate-900">Rp {{ number_format((float) $invoice->total_amount, 0, ',', '.') }}</td>
                             <td class="whitespace-nowrap px-4 py-2.5"><span class="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold text-white {{ $statusTone }}">{{ $statusLabel }}</span></td>
                             <td class="whitespace-nowrap px-4 py-2.5 text-right"><a href="{{ route('invoices.show', $invoice) }}" class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 px-3 text-[11px] font-medium text-[#026FAF] transition-colors duration-150 hover:bg-slate-50">Detail</a></td>
