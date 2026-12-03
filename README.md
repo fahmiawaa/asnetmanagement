@@ -63,7 +63,7 @@ Akun demo untuk masuk, sesuai peran:
 | `admin` | `admin@asnet.com` | `adminasnet123` |
 | `teknisi` | `teknisi@asnet.com` | `teknisiasnet123` |
 
-Catatan: akun `pelanggan` hanya bisa dibuat setelah ada pelanggan yang terdaftar di sistem (data pelanggan), dan dibuat oleh `owner`.
+Catatan: akun `pelanggan` hanya bisa dibuat setelah ada pelanggan yang terdaftar di sistem (data pelanggan), dan hanya bisa dibuat oleh `owner`.
 
 ## Fitur Utama
 
