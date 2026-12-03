@@ -55,12 +55,15 @@ Link demo aplikasi (hasil deploy Railway), tinggal klik untuk membuka aplikasi:
 
 [https://reliable-enjoyment-production-eb4182c2.up.railway.app/](https://reliable-enjoyment-production-eb4182c2.up.railway.app/)
 
-Akun demo untuk masuk:
+Akun demo untuk masuk, sesuai peran:
 
-| Kolom | Nilai |
-|-------|-------|
-| Username | `admin@asnet.com` |
-| Password | `adminasnet123` |
+| Peran | Username | Password |
+|-------|----------|----------|
+| `owner` | `owner@asnet.com` | `adminasnet123` |
+| `admin` | `admin@asnet.com` | `adminasnet123` |
+| `teknisi` | `teknisi@asnet.com` | `teknisiasnet123` |
+
+Catatan: akun `pelanggan` hanya bisa dibuat setelah ada pelanggan yang terdaftar di sistem (data pelanggan), dan dibuat oleh `owner`.
 
 ## Fitur Utama
 
