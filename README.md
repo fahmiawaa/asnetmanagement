@@ -215,6 +215,24 @@ Sebelum mengajukan perubahan, pastikan semua tes lulus dan kode diformat:
 vendor/bin/pint --dirty --format agent
 ```
 
+## File yang Tidak Dikomit (`.gitignore`)
+
+Berikut file dan direktori yang **tidak** masuk ke version control (sudah difilter oleh `.gitignore`):
+
+| Path | Alasan dikecualikan |
+|------|---------------------|
+| `.env` | Berisi kredensial dan kunci sebenarnya; gunakan `.env.example` sebagai templat |
+| `.env.*` | File lingkungan lokal/produksi yang tidak di-track |
+| `node_modules/` | Dependensi frontend yang dihasilkan `npm install` |
+| `vendor/` | Dependensi PHP yang dihasilkan `composer install` |
+| `public/build/` | Aset frontend yang dikompilasi Vite (`npm run build`) |
+| `storage/framework/views/` | Cache tampilan Blade yang dihasilkan runtime |
+| `storage/framework/testing/disks/` | Disk pengujian ujian sementara |
+| `storage/*.key` | Kunci enkripsi cadangan |
+| `vendor/bin/pint`, `phpunit.xml` hasil cache | Cache alat pembangun yang tidak di-track |
+
+Jangan pernah mengunggah `.env` yang berisi nilai sebenarnya ke repositori publik.
+
 ## Keamanan
 
 - Semua form yang mengubah data dilindungi CSRF (`@csrf`).
