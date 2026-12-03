@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/images/icons/asnet-mark.svg" alt="ASNet Management" width="120">
+</p>
+
 # ASNet Management
 
 Aplikasi manajemen jaringan RT/RW Net (Billing + ACS Server) yang mencakup sistem tagihan pelanggan, manajemen paket internet, akun PPPoE, perangkat ONT/MikroTik, topologi jaringan, isolasi pelanggan, dan laporan operasional. Dibangun dengan **Laravel 13**, PHP 8.3+, Blade + Tailwind CSS, dan Alpine.js.
