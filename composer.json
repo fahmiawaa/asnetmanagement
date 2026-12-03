@@ -7,6 +7,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "ext-bcmath": "*",
+        "ext-pdo_mysql": "*",
+        "ext-sockets": "*",
+        "ext-sodium": "*",
         "evilfreelancer/routeros-api-php": "^1.7",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
