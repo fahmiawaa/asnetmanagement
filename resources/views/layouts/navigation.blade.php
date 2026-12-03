@@ -70,7 +70,7 @@
                     </div>
                 </div>
 
-                @if (in_array(Auth::user()->role, ['owner', 'admin', 'teknisi'], true))
+                @if (in_array(Auth::user()->role, ['owner', 'teknisi'], true))
                     <div x-data="{ open: @js($networkGroupOpen) }">
                         <button type="button" class="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] ring-1 ring-inset transition-colors duration-150 {{ $networkGroupOpen ? 'bg-sky-500/15 font-medium text-sky-400 ring-sky-500/30' : 'text-slate-300 ring-transparent hover:bg-white/5 hover:text-white' }}" @click="open = !open" :aria-expanded="open.toString()">
                             <img src="{{ asset('images/icons/pppoe.svg') }}" class="h-[18px] w-[18px] shrink-0 brightness-0 invert opacity-70" alt="">
@@ -123,7 +123,7 @@
                 </nav>
             @endif
 
-            @if (Auth::user()->role === 'owner' || Auth::user()->role === 'admin')
+            @if (Auth::user()->role === 'owner')
                 <p class="px-3 pb-2 pt-7 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Infrastruktur</p>
                 <nav class="space-y-1" aria-label="Navigasi pengaturan">
                     <div x-data="{ open: @js($settingsGroupOpen) }">

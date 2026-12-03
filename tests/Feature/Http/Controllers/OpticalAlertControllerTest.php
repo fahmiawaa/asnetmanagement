@@ -31,13 +31,20 @@ class OpticalAlertControllerTest extends TestCase
         $this->actingAs($user)->get(route('optical-alerts.index'))->assertForbidden();
     }
 
-    public function test_owner_admin_and_technician_can_open_alert_page(): void
+    public function test_owner_and_technician_can_open_alert_page(): void
     {
-        foreach (['owner', 'admin', 'teknisi'] as $role) {
+        foreach (['owner', 'teknisi'] as $role) {
             $user = User::factory()->create(['role' => $role]);
 
             $this->actingAs($user)->get(route('optical-alerts.index'))->assertOk();
         }
+    }
+
+    public function test_admin_cannot_open_alert_page(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($user)->get(route('optical-alerts.index'))->assertForbidden();
     }
 
     public function test_page_lists_offline_and_critical_devices_only(): void

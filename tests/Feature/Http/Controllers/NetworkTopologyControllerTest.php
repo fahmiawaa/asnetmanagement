@@ -31,13 +31,13 @@ class NetworkTopologyControllerTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_owner_admin_and_technician_can_view_topology_without_calling_genieacs(): void
+    public function test_owner_and_technician_can_view_topology_without_calling_genieacs(): void
     {
         Http::preventStrayRequests();
         Http::fake();
         $server = NetworkNode::factory()->ofType('server')->create(['name' => 'Server Utama']);
 
-        foreach (['owner', 'admin', 'teknisi'] as $role) {
+        foreach (['owner', 'teknisi'] as $role) {
             $this->actingAs(User::factory()->create(['role' => $role]))
                 ->get(route('network.topology'))
                 ->assertOk()
@@ -49,16 +49,14 @@ class NetworkTopologyControllerTest extends TestCase
         $this->assertNotNull($server);
     }
 
-    public function test_admin_sees_no_edit_forms_and_cannot_write(): void
+    public function test_admin_cannot_view_topology_or_write(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $odc = NetworkNode::factory()->ofType('odc')->create();
 
         $this->actingAs($admin)
             ->get(route('network.topology'))
-            ->assertOk()
-            ->assertDontSee('Tambah Node')
-            ->assertDontSee('Simpan Node');
+            ->assertForbidden();
         $this->actingAs($admin)
             ->post(route('network.nodes.store'), ['type' => 'olt', 'name' => 'OLT Baru'])
             ->assertForbidden();

@@ -221,16 +221,14 @@ class OntDeviceMappingTest extends TestCase
         $this->assertSame(95, $ont->mapping_confidence);
     }
 
-    public function test_admin_does_not_see_mapping_controls(): void
+    public function test_admin_cannot_view_ont_detail_or_mapping_controls(): void
     {
         $ont = OntDevice::factory()->create();
         Customer::factory()->create(['name' => 'Pelanggan Bebas']);
 
         $this->actingAs(User::factory()->create(['role' => 'admin']))
             ->get(route('ont-devices.show', $ont))
-            ->assertOk()
-            ->assertSee('Hanya owner dan teknisi yang dapat mengubah mapping.')
-            ->assertDontSee('Pelanggan Bebas');
+            ->assertForbidden();
     }
 
     public function test_customer_detail_shows_mapped_ont_card(): void

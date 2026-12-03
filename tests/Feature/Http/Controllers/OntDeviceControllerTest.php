@@ -38,11 +38,11 @@ class OntDeviceControllerTest extends TestCase
         $this->actingAs($customerUser)->get(route('ont-devices.show', $ont))->assertForbidden();
     }
 
-    public function test_owner_admin_and_technician_can_view_list_and_detail(): void
+    public function test_owner_and_technician_can_view_list_and_detail(): void
     {
         $ont = OntDevice::factory()->create(['serial_number' => 'VIEWSERIAL01']);
 
-        foreach (['owner', 'admin', 'teknisi'] as $role) {
+        foreach (['owner', 'teknisi'] as $role) {
             $user = User::factory()->create(['role' => $role]);
 
             $this->actingAs($user)
@@ -54,6 +54,15 @@ class OntDeviceControllerTest extends TestCase
                 ->assertOk()
                 ->assertSee('VIEWSERIAL01');
         }
+    }
+
+    public function test_admin_cannot_view_list_or_detail(): void
+    {
+        $ont = OntDevice::factory()->create(['serial_number' => 'VIEWSERIAL01']);
+        $user = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($user)->get(route('ont-devices.index'))->assertForbidden();
+        $this->actingAs($user)->get(route('ont-devices.show', $ont))->assertForbidden();
     }
 
     public function test_list_reads_local_snapshot_and_never_calls_genieacs(): void

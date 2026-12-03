@@ -80,7 +80,7 @@ Route::get('/map', [CustomerMapController::class, 'index'])
 
 Route::resource('internet-packages', InternetPackageController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
-    ->middleware(['auth', 'verified', 'role:owner,admin']);
+    ->middleware(['auth', 'verified', 'role:owner']);
 
 Route::resource('invoices', InvoiceController::class)
     ->only(['index', 'create', 'store', 'show', 'edit', 'update'])
@@ -132,7 +132,7 @@ Route::get(
     '/isolation-logs',
     [IsolationLogController::class, 'index']
 )
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('isolation-logs.index');
 
 Route::post(
@@ -140,9 +140,8 @@ Route::post(
     [IsolationApprovalController::class, 'approve']
 )
     ->middleware([
-        'auth',
-        'verified',
-        'role:owner,admin',
+        'auth', 'verified',
+        'role:owner',
     ])
     ->name('isolation-logs.approve');
 
@@ -151,9 +150,8 @@ Route::post(
     [IsolationApprovalController::class, 'reject']
 )
     ->middleware([
-        'auth',
-        'verified',
-        'role:owner,admin',
+        'auth', 'verified',
+        'role:owner',
     ])
     ->name('isolation-logs.reject');
 
@@ -172,7 +170,7 @@ Route::get(
     '/pppoe-accounts',
     [PppoeAccountController::class, 'index']
 )
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('pppoe-accounts.index');
 
 Route::post(
@@ -225,11 +223,11 @@ Route::post(
     ->name('pppoe-accounts.enable');
 
 Route::get('/ont-devices', [OntDeviceController::class, 'index'])
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('ont-devices.index');
 
 Route::get('/ont-devices/{ontDevice}', [OntDeviceController::class, 'show'])
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('ont-devices.show');
 
 Route::patch('/ont-devices/{ontDevice}/mapping', [OntDeviceController::class, 'updateMapping'])
@@ -250,7 +248,7 @@ Route::middleware(['auth', 'verified', 'role:owner,teknisi', 'throttle:30,1'])
     });
 
 Route::get('/device-tasks', [DeviceTaskController::class, 'index'])
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('device-tasks.index');
 
 Route::post('/device-tasks/{deviceTask}/cancel', [DeviceTaskController::class, 'cancel'])
@@ -258,11 +256,11 @@ Route::post('/device-tasks/{deviceTask}/cancel', [DeviceTaskController::class, '
     ->name('device-tasks.cancel');
 
 Route::get('/optical-alerts', [OpticalAlertController::class, 'index'])
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('optical-alerts.index');
 
 Route::get('/genieacs', [GenieacsController::class, 'index'])
-    ->middleware(['auth', 'verified', 'role:owner,admin'])
+    ->middleware(['auth', 'verified', 'role:owner'])
     ->name('genieacs.index');
 
 Route::middleware(['auth', 'verified', 'role:owner', 'throttle:30,1'])
@@ -275,7 +273,7 @@ Route::middleware(['auth', 'verified', 'role:owner', 'throttle:30,1'])
     });
 
 Route::get('/network/topology', [NetworkTopologyController::class, 'index'])
-    ->middleware(['auth', 'verified', 'role:owner,admin,teknisi'])
+    ->middleware(['auth', 'verified', 'role:owner,teknisi'])
     ->name('network.topology');
 Route::middleware(['auth', 'verified', 'role:owner,teknisi', 'throttle:60,1'])
     ->prefix('network')

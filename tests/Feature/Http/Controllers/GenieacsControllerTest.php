@@ -34,13 +34,18 @@ class GenieacsControllerTest extends TestCase
         }
     }
 
-    public function test_owner_and_admin_can_view_the_page(): void
+    public function test_owner_can_view_the_page(): void
     {
-        foreach (['owner', 'admin'] as $role) {
-            $user = User::factory()->create(['role' => $role]);
+        $user = User::factory()->create(['role' => 'owner']);
 
-            $this->actingAs($user)->get(route('genieacs.index'))->assertOk();
-        }
+        $this->actingAs($user)->get(route('genieacs.index'))->assertOk();
+    }
+
+    public function test_admin_cannot_view_the_page(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($user)->get(route('genieacs.index'))->assertForbidden();
     }
 
     public function test_admin_cannot_change_genieacs_configuration(): void

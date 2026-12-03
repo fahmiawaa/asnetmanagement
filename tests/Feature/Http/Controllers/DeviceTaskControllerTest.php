@@ -43,12 +43,12 @@ class DeviceTaskControllerTest extends TestCase
         $this->assertDatabaseCount('device_tasks', 0);
     }
 
-    public function test_admin_can_view_index_but_cannot_run_task(): void
+    public function test_admin_cannot_view_index_or_run_task(): void
     {
         $user = User::factory()->create(['role' => 'admin']);
         $device = OntDevice::factory()->create();
 
-        $this->actingAs($user)->get(route('device-tasks.index'))->assertOk();
+        $this->actingAs($user)->get(route('device-tasks.index'))->assertForbidden();
         $this->actingAs($user)
             ->post(route('ont-devices.tasks.reboot', $device))
             ->assertForbidden();

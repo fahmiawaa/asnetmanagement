@@ -179,13 +179,12 @@ Portal pelanggan tersedia di jalur `/customer/*` dan membutuhkan peran `pelangga
 
 ### Untuk Staff/Admin (NOC)
 
-1. Masuk sebagai `owner`, `admin`, atau `teknisi`.
+1. Masuk sebagai `owner`, `admin`, atau `teknisi`. Menu yang tampil menyesuaikan peran Anda (lihat **Peran & Akses Pengguna**).
 2. Dashboard menampilkan ringkasan pendapatan, pelanggan aktif, invoice tertunggakkan, dan pembayaran terverifikasi.
-3. Manajemen pelanggan dan paket di menu **Pelanggan** & **Paket Internet**.
-4. Buat invoice baru di menu **Tagihan**.
-5. Verifikasi atau tolak pembayaran yang menunggu di menu **Pembayaran**.
-6. Kelola perangkat ONT/MikroTik di menu yang sesuai.
-7. Lihat peta topologi jaringan di menu **Topologi PON**.
+3. `owner` & `admin` mengelola pelanggan di menu **Pelanggan**; hanya `owner` yang mengatur **Paket Internet**.
+4. `owner` & `admin` membuat invoice baru di menu **Tagihan**, memverifikasi atau menolak pembayaran di menu **Pembayaran**, serta melihat **Laporan**.
+5. `owner` & `teknisi` mengelola perangkat ONT/MikroTik dan melihat peta topologi di menu **Topologi PON**; hanya `owner` yang mengonfigurasi **GenieACS**.
+6. `owner` & `teknisi` mengelola isolasi; persetujuan isolasi dilakukan `owner`.
 
 ## Manajemen Topologi Jaringan
 
