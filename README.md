@@ -1,10 +1,21 @@
 <p align="center">
-  <img src="public/images/icons/asnet-mark.svg" alt="ASNet Management" width="120">
+  <img src="public/images/icons/asnet-mark.svg" alt="ASNet Management" width="240">
 </p>
 
-# ASNet Management
+<h1 align="center">ASNet Management</h1>
 
-Aplikasi manajemen jaringan RT/RW Net (Billing + ACS Server) yang mencakup sistem tagihan pelanggan, manajemen paket internet, akun PPPoE, perangkat ONT/MikroTik, topologi jaringan, isolasi pelanggan, dan laporan operasional. Dibangun dengan **Laravel 13**, PHP 8.3+, Blade + Tailwind CSS, dan Alpine.js.
+<p align="center">
+  <a href="https://github.com/fahmiawaa/asnetmanagement/actions/workflows/ci.yml"><img src="https://github.com/fahmiawaa/asnetmanagement/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Tests-233_passed-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License MIT">
+</p>
+
+<p align="center">
+  Aplikasi manajemen jaringan RT/RW Net (Billing + ACS Server) yang mencakup sistem tagihan pelanggan, manajemen paket internet, akun PPPoE, perangkat ONT/MikroTik, topologi jaringan, isolasi pelanggan, dan laporan operasional. Dibangun dengan <strong>Laravel 13</strong>, PHP 8.3+, Blade + Tailwind CSS, dan Alpine.js.
+</p>
 
 ## Langsung ke
 
