@@ -20,6 +20,7 @@
 ## Langsung ke
 
 - [Tentang ASNet Management](#tentang-asnet-management)
+- [Demo Aplikasi](#demo-aplikasi)
 - [Fitur Utama](#fitur-utama)
 - [Teknologi yang Digunakan](#teknologi-yang-digunakan)
 - [Persyaratan Sistem](#persyaratan-sistem)
@@ -45,6 +46,21 @@ ASNet Management adalah konsol operasi bagi penyedia layanan internet kecil mene
 2. **ACS / Topologi** — manajemen perangkat ONT melalui GenieACS, MikroTik, peta topologi jaringan PON, dan pemantauan operasional.
 
 Antarmuka dirancang sebagai **NOC command surface**: sidebar perintah (Obsidian rail), dark telemetry hero, dan workspace terang. Semua angka data (IP, MAC, nomor invoice, tanggal, jumlah uang) menggunakan font monospace dengan angka tabular agar mudah dibaca.
+
+Demo aplikasi hasil deploy Railway: [buka aplikasi](https://reliable-enjoyment-production-eb4182c2.up.railway.app/). Akun demo tersedia di bagian [Demo Aplikasi](#demo-aplikasi).
+
+## Demo Aplikasi
+
+Link demo aplikasi (hasil deploy Railway), tinggal klik untuk membuka aplikasi:
+
+[https://reliable-enjoyment-production-eb4182c2.up.railway.app/](https://reliable-enjoyment-production-eb4182c2.up.railway.app/)
+
+Akun demo untuk masuk:
+
+| Kolom | Nilai |
+|-------|-------|
+| Username | `admin@asnet.com` |
+| Password | `adminasnet123` |
 
 ## Fitur Utama
 
